@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H-CITI Works Progress</title>
+<meta name="description" content="Progress of grade separator works at Allwyn – Miyapur, Kukatpally Y Jn / IDL and Fox Sagar, Hyderabad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#f3f5f1;--card:#fff;--tx:#16231c;--mut:#5d6e64;--line:#dbe3d9;--pri:#0f6b4d;--ok:#2e8b57;--warn:#c77d0a;--chip:#e7eee8;--c1:#c2661f;--c2:#0f6b4d;--c3:#3d5bd9;--hero:#0f3d2e;--herotx:#f2f7f3;--herom:#a9c4b6;--ring:#7fe0b0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1511;--card:#15201a;--tx:#e5eee8;--mut:#93a89b;--line:#26362d;--pri:#2fae7c;--ok:#52c58a;--warn:#e8a93d;--chip:#1e2c24;--c1:#e08a4a;--c2:#4fc08f;--c3:#8aa4ff;--hero:#123a2c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1511;--card:#15201a;--tx:#e5eee8;--mut:#93a89b;--line:#26362d;--pri:#2fae7c;--ok:#52c58a;--warn:#e8a93d;--chip:#1e2c24;--c1:#e08a4a;--c2:#4fc08f;--c3:#8aa4ff;--hero:#123a2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--hero);color:var(--herotx);padding-block:28px 22px}
+header.top .eyebrow{color:var(--herom)}
+h1{font-size:clamp(22px,4vw,32px);margin:4px 0 6px;text-wrap:balance}
+.lede{color:var(--herom);max-width:64ch;margin:0}
+.eyebrow{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.num{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
+.sum a{display:block;text-decoration:none;color:var(--herotx);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
+.sum a:hover{background:rgba(255,255,255,.12)}
+.sum b{display:block;font-size:30px;line-height:1.1;margin-top:6px}
+.sum .bar{background:rgba(255,255,255,.16);margin-top:10px}.sum .bar i{background:var(--ring)}
+.sum small{color:var(--herom);font-size:12.5px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+nav.tabs a{flex:0 0 auto;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:13.5px}
+nav.tabs a.on{background:var(--pri);border-color:var(--pri);color:#fff}
+section{padding-block:22px 8px}
+h2{font-size:21px;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 14px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px;min-width:0}
+.card h3{font-size:15px;margin:0 0 10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:132px;height:132px;flex:0 0 auto}
+.ring .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .v b{font-size:28px;line-height:1}.ring .v span{font-size:11px;color:var(--mut)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;min-width:0;flex:1}
+.facts b{display:block;font-size:19px}.facts span{font-size:12px;color:var(--mut)}
+.bar{height:9px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:6px}
+.gm{display:grid;grid-template-columns:minmax(0,150px) 1fr 52px;gap:10px;align-items:center;margin:9px 0;font-size:13.5px}
+.gm small{display:block;color:var(--mut);font-size:11.5px}
+.gm b{text-align:right}
+.gm .f i{background:var(--c1)}.gm .s i{background:var(--c2)}.gm .u i{background:var(--c3)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);min-width:0}
+.tile .row{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.seg{display:flex;gap:2px;margin:8px 0 6px}
+.seg span{flex:1;height:7px;border-radius:2px;background:var(--line);overflow:hidden}
+.seg span i{display:block;height:100%}
+.seg span:nth-child(1) i{background:var(--c1)}.seg span:nth-child(2) i{background:var(--c2)}.seg span:nth-child(3) i{background:var(--c3)}
+.tile .st{font-size:11.5px;color:var(--mut);overflow-wrap:anywhere}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.ur{margin:10px 0}.ur .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:5px}
+details.grp{border-top:1px solid var(--line);padding:10px 0}
+details.grp:first-of-type{border-top:0}
+details.grp summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:6px 12px;align-items:center}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary .t{font-weight:600;font-size:14px}
+details.grp summary .m{font-size:12px;color:var(--mut)}
+details.grp summary .bar{grid-column:1/-1}
+details.grp summary b{text-align:right}
+.al{list-style:none;margin:10px 0 0;padding:0}
+.al li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:13px;align-items:baseline}
+.al li .n{color:var(--mut)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;background:var(--chip);white-space:nowrap}
+.tag.ok{background:var(--ok);color:#fff}.tag.w{background:var(--warn);color:#fff}
+.ms{font-weight:600}
+.struct h3{display:flex;justify-content:space-between;gap:10px}
+footer{color:var(--mut);font-size:12.5px;padding-block:24px 40px;border-top:1px solid var(--line);margin-top:20px}
+.note{font-size:12.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="eyebrow">H-CITI grade separator works · Hyderabad</div>
+<h1>Progress of works</h1>
+<p class="lede">Physical progress of the flyover, underpass and bridge works as recorded on site. Updated <span id="upd"></span>.</p>
+<div class="sum" id="sum"></div>
+</div></header>
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap">Progress percentages are weighted by activity and are indicative. Figures are compiled from site progress entries and may be revised after measurement. Structure counts and dates follow the approved programmes.</div></footer>
+<script>
+var D=/*DATA*/null;
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fd(s){if(!s)return"";var a=s.split("-");return(+a[2])+" "+MON[+a[1]-1]+" "+a[0]}
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function bar(p,c){return '<div class="bar'+(c?' '+c:'')+'"><i style="width:'+Math.min(100,p)+'%"></i></div>'}
+function ring(p){var C=2*Math.PI*54,o=C*(1-Math.min(100,p)/100);return '<div class="ring"><svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="66" cy="66" r="54" fill="none" stroke="var(--pri)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'" transform="rotate(-90 66 66)"/></svg><div class="v"><b class="num">'+p+'%</b><span>overall</span></div></div>'}
+function stages(S,n){return S.map(function(s,i){return '<div class="gm"><span>'+s.n+'<small>'+s.st+' of '+n+' started, '+s.cm+' complete</small></span>'+bar(s.pc,["f","s","u"][i])+'<b class="num">'+s.pc+'%</b></div>'}).join("")}
+function tiles(T){return '<div class="tiles">'+T.map(function(t){return '<div class="tile"><div class="row"><b>'+e(t.id)+'</b><span class="num">'+t.pc+'%</span></div><div class="seg">'+t.g.map(function(g){return '<span><i style="width:'+g+'%"></i></span>'}).join("")+'</div><div class="st">'+(t.stage=="Complete"?'Complete':'Now: '+e(t.stage))+'</div></div>'}).join("")+'</div><div class="legend"><span><i style="background:var(--c1)"></i>Foundation</span><span><i style="background:var(--c2)"></i>Substructure</span><span><i style="background:var(--c3)"></i>Superstructure</span></div>'}
+var P=[
+ {id:"allwyn",n:"Allwyn – Miyapur",full:"Allwyn X Road – Miyapur X Road grade separators",pc:D.am.over,sub:"6-lane flyover and two 3-lane underpasses"},
+ {id:"kukatpally",n:"Kukatpally Y Jn / IDL",full:"Kukatpally Y Junction and IDL Junction flyovers",pc:null,sub:"Two flyovers with enabling works"},
+ {id:"foxsagar",n:"Fox Sagar bridge",full:"Fox Sagar steel bridge",pc:D.fs.over,sub:"340 m steel composite bridge, 7 spans"}];
+var kyAll=D.ky.reduce(function(a,s){return a+s.pc},0)/D.ky.length;P[1].pc=Math.round(kyAll*10)/10;
+document.getElementById("upd").textContent=fd(D.updated);
+document.getElementById("sum").innerHTML=P.map(function(p){return '<a href="#'+p.id+'"><small>'+e(p.sub)+'</small><b class="num">'+p.pc+'%</b><span>'+e(p.n)+'</span>'+bar(p.pc)+'</a>'}).join("");
+function am(){var a=D.am;return '<h2>'+P[0].full+'</h2><p class="sub">Multi-level grade separators at Miyapur and Allwyn X Roads: a 6-lane two-way flyover with 46 piers and two ramps, plus 3-lane underpasses at both junctions.</p>'+
+ '<div class="cols"><div class="card"><div class="hero">'+ring(a.over)+'<div class="facts"><div><b class="num">'+a.tracked+' / '+a.total+'</b><span>Piers under work</span></div><div><b class="num">'+a.stage[0].cm+'</b><span>Foundations complete</span></div><div><b class="num">2</b><span>Ramps (A1, A2)</span></div><div><b class="num">2</b><span>Underpasses (not yet in the %)</span></div></div></div></div>'+
+ '<div class="card"><h3>By stage, against all 46 piers</h3>'+stages(a.stage,a.total)+'</div></div>'+
+ '<div class="card"><h3>Piers in progress</h3>'+tiles(a.piers)+'</div>'+
+ '<div class="card"><h3>Utility shifting</h3>'+a.util.map(function(u){return '<div class="ur"><div class="row"><span>'+e(u.n)+'</span><b class="num">'+u.pc+'%</b></div>'+bar(u.pc)+'</div>'}).join("")+'<div class="note">Percent of excavation, concreting, racks, cables and commissioning (duct) or procurement, trenching, laying, testing and tie-in (water lines) completed along the length.</div></div>'}
+function fs(){var a=D.fs;return '<h2>'+P[2].full+'</h2><p class="sub">340.3 m bridge (195 m viaduct and 145.3 m approaches) in 7 spans, including a 46 m span over the nala. Pile foundations, portal piers P3 and P4, steel composite superstructure.</p>'+
+ '<div class="cols"><div class="card"><div class="hero">'+ring(a.over)+'<div class="facts"><div><b class="num">6</b><span>Piers (2 portal)</span></div><div><b class="num">'+a.stage[0].cm+'</b><span>Pier foundations complete</span></div><div><b class="num">2</b><span>Abutments</span></div><div><b class="num">2</b><span>Approaches</span></div></div></div></div>'+
+ '<div class="card"><h3>By stage, against all 6 piers</h3>'+stages(a.stage,6)+'</div></div>'+
+ '<div class="card"><h3>Piers and abutments</h3>'+tiles(a.piers)+'</div>'}
+function st(a){var t=a.pc>=100?'<span class="tag ok">Done</span>':a.pc>0||a.st=="In progress"?'<span class="tag w">'+(a.pc>0?a.pc+'%':'In progress')+'</span>':'<span class="tag">'+(a.pf?'By '+fd(a.pf):'Planned')+'</span>';return t}
+function ky(){return '<h2>'+P[1].full+'</h2><p class="sub">Enabling works (utility shifting, drains, service roads and traffic diversion) come first; flyover foundations start once traffic is moved onto the service roads.</p>'+
+ D.ky.map(function(s){return '<div class="card struct"><h3><span>'+e(s.n)+'</span><span class="num">'+s.pc+'%</span></h3>'+bar(s.pc)+'<div style="margin-top:8px">'+s.groups.map(function(g){return '<details class="grp"><summary><span><span class="t">'+e(g.n)+'</span>'+(g.tgt?'<span class="m"> · target '+fd(g.tgt)+'</span>':'')+'</span><b class="num">'+g.pc+'%</b>'+bar(g.pc)+'</summary><ul class="al">'+g.acts.map(function(a){return '<li><span class="n num">'+e(a.no)+'</span><span class="'+(a.k=="m"?"ms":"")+'">'+e(a.n)+'</span>'+st(a)+'</li>'}).join("")+'</ul></details>'}).join("")+'</div></div>'}).join("")+'<p class="note">Tap a work package to see its activities and milestones.</p>'}
+var V={allwyn:am,kukatpally:ky,foxsagar:fs};
+function show(){var h=(location.hash||"#allwyn").slice(1);if(!V[h])h="allwyn";
+ document.getElementById("tabs").innerHTML=P.map(function(p){return '<a href="#'+p.id+'" class="'+(p.id==h?"on":"")+'">'+e(p.n)+'</a>'}).join("");
+ document.getElementById("main").innerHTML='<section>'+V[h]()+'</section>'}
+window.addEventListener("hashchange",function(){show();var t=document.querySelector("nav.tabs");if(t&&window.scrollY<t.offsetTop)return;window.scrollTo(0,t.offsetTop)});
+show();
+</script>
+</body>
+</html>
