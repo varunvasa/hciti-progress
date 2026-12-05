@@ -36,9 +36,9 @@ def stages(d,P,acts,G,n):
     return out
 def pnum(x):return int(re.sub(r'\D','',x) or 0)
 # ---- Allwyn–Miyapur
-AM_ACTS=[("a1",2),("a2",2),("a3",8),("a4",2),("a5",2),("a6",6),("a7",8),("a8",2),("a9",6),("a10",8),("a11",4),("a11b",4),("a12",3),("a13",3),("a14",8),("a15",8),("a16",3),("a17",6),("a18",6),("a19",4),("a20",2),("a21",3)]
-AM_G=[("Foundation",0,8),("Substructure",8,14),("Superstructure",14,22)]
-AM_N={"a1":"Survey & barricading","a2":"Utility clearance","a3":"Excavation","a4":"Founding strata check","a5":"PCC","a6":"Footing reinforcement","a7":"Footing concrete","a8":"Curing & backfill","a9":"Pier stem reinforcement","a10":"Pier stem concrete","a11":"Pier cap casting","a11b":"Pier cap erection","a12":"Pedestals & bearings","a13":"Finishing","a14":"Girder casting","a15":"Girder erection","a16":"Cross girders","a17":"Deck slab reinforcement","a18":"Deck slab concrete","a19":"Crash barrier","a20":"Expansion joints","a21":"Wearing coat"}
+AM_ACTS=[("a1",2),("a2",2),("a3",8),("a4",2),("a5",2),("a6",6),("a7",3),("a7c",5),("a8",2),("a9",6),("a10",8),("a11",4),("a11b",4),("a12",3),("a13",3),("a14",8),("a15",8),("a16",3),("a17",6),("a18",6),("a19",4),("a20",2),("a21",3)]
+AM_G=[("Foundation",0,9),("Substructure",9,15),("Superstructure",15,23)]
+AM_N={"a1":"Survey & barricading","a2":"Utility clearance","a3":"Excavation","a4":"Founding strata check","a5":"PCC","a6":"Footing reinforcement","a7":"Footing shuttering","a7c":"Footing concrete","a8":"Curing & backfill","a9":"Pier stem reinforcement","a10":"Pier stem concrete","a11":"Pier cap casting","a11b":"Pier cap erection","a12":"Pedestals & bearings","a13":"Finishing","a14":"Girder casting","a15":"Girder erection","a16":"Cross girders","a17":"Deck slab reinforcement","a18":"Deck slab concrete","a19":"Crash barrier","a20":"Expansion joints","a21":"Wearing coat"}
 amc=cfgof(L('am_config.json'),dict(piers=46,ramps=2,rw=1))
 amp=progmap(L('am_prog.json'))
 AP=sorted(set(["P28","P29","P30","P31","P32"]+[r['data'].get('name') or r['id'] for r in L('am_pierlist.json')]),key=pnum)
