@@ -1,9 +1,12 @@
 """Rebuild index.html from raw database dumps of the three Claude progress pages.
 Usage: python3 tools/build.py DUMPDIR YYYY-MM-DD
 DUMPDIR holds JSON files, each a list of {"id":..., "data":{...}} as db_list returns:
-  am_prog.json am_pierlist.json am_ucomp.json am_umeta.json am_ureach.json am_config.json
-  ky_acts.json ky_prog.json ky_config.json   fs_prog.json fs_pierlist.json fs_config.json
-Missing files are treated as empty. Remarks, issues, names and documents are never published."""
+  am_prog am_pierlist am_ucomp am_umeta am_ureach am_config am_piers am_sched am_docs
+  ky_acts ky_prog ky_config ky_ptarget ky_ucomp ky_umeta ky_ureach ky_sched ky_docs
+  fs_prog fs_pierlist fs_config fs_piers fs_ucomp fs_umeta fs_ureach fs_docs   (all .json)
+Missing files are treated as empty. Remarks, issues, hindrances, names and daily logs are never published;
+only drawing-type document links (GAD, designs, drawings, programme) are. The build refuses to write
+index.html if a banned word or any remark/name text from the dumps would appear in it."""
 import json,sys,os,re,math
 def jr(x,n=0):
     v=math.floor(x*10**n+0.5)/10**n
@@ -77,6 +80,7 @@ for p in["P3","P4"]:fp[p]={"a1":100,"a2":100,"a3":50,"a4":50,"a5":50,"a6":50,"a7
 for a in["a8","a9","a10"]:fp["P6"][a]=100
 for p,v in progmap(L('fs_prog.json')).items():fp.setdefault(p,{}).update(v)
 FP=sorted(set(["P1","P2","P3","P4","P5","P6"]+[r['data'].get('name') or r['id'] for r in L('fs_pierlist.json')]),key=pnum)
+FSPROG=fp
 abp=lambda p:prog(fp,p,AB_ACTS);rap=lambda p:prog(fp,p,RA_ACTS)
 fs_over=jr((sum(prog(fp,p,FS_ACTS) for p in FP)+abp("A1")+abp("A2")+fsc['rw']*(rap("R1")+rap("R2")))/(fsc['piers']+2+fsc['rw']*fsc['ramps']),1)
 def abtile(p):pc=jr(abp(p),1);return dict(id=p+" (abutment)",pc=pc,stage="Complete" if pc>=100 else ("In progress" if pc>0 else "Not started"),g=[pc,0,0])
@@ -132,8 +136,89 @@ for s in KSTR:
     groups.append(dict(no='',n="Flyover construction (foundations to deck, approaches)",tgt='',pc=fp,
       acts=[dict(no='',n=ulab(s,u),k='a',pc=kup(s,u),st=('Completed' if kup(s,u)>=100 else ('In progress' if kup(s,u)>0 else 'Not started')),pf='') for u in units]))
     ky.append(dict(id=s,n=KSTR[s]['n']+" · enabling works %s%%, flyover %s%%"%(en,fp),pc=jr(e*en+(1-e)*fp,1),groups=groups))
-DATA=dict(updated=UPD,am=am,fs=fs,ky=ky)
+# ---- raw, sanitised inputs for the detailed (read-only) views. No remarks, names, "by" fields or free text.
+BANNED=re.compile(r"\bMLA\b|Reddy",re.I)
+SAFE=re.compile(r"^[A-Za-z0-9 .,&()+/'\u2013-]{1,60}$")
+def safe_txt(x,dflt=""):
+    x=str(x or "").strip()
+    return x if x and SAFE.match(x) and not BANNED.search(x) else dflt
+def rawprog(m):return {p:{a:{"p":num(v)} for a,v in acts.items()} for p,acts in m.items()}
+def holds(rows):
+    h={}
+    for r in rows:
+        v=r.get('data',r)
+        if v.get('pier') and v.get('h'):h.setdefault(v['pier'],[]).append(v['act'])
+    return h
+def targets(rows,key='target'):
+    o={}
+    for r in rows:
+        t=r['data'].get(key) or ''
+        if re.match(r"^\d{4}-\d{2}-\d{2}$",t):o[r['id']]=t
+    return o
+def ucraw(rows):return {r['id']:{"done":num(r['data'].get('done')),"total":num(r['data'].get('total'))} for r in rows}
+def umraw(rows):return {r['id']:{"len":num(r['data'].get('len')),"plan":r['data'].get('plan') if re.match(r"^\d{4}-\d{2}-\d{2}$",str(r['data'].get('plan') or '')) else "","block":bool(r['data'].get('block'))} for r in rows}
+def urraw(rows):return {r['id']:{"name":safe_txt(r['data'].get('name')),"start":num(r['data'].get('start')),"end":num(r['data'].get('end'))} for r in rows}
+DATE=re.compile(r"^\d{4}-\d{2}-\d{2}$")
+def schraw(rows):
+    o={"done":{},"dates":{}}
+    for r in rows:
+        v=r['data']
+        if v.get('done'):o['done'][r['id']]=True
+        s=v.get('s') if DATE.match(str(v.get('s') or '')) else '';e=v.get('e') if DATE.match(str(v.get('e') or '')) else ''
+        if s or e:o['dates'][r['id']]={"s":s,"e":e}
+    return o
+PUBDOC={"GAD","Structural design","Drawings","Programme & PERT"}
+def docsraw(rows):
+    out=[]
+    for r in rows:
+        v=r['data'];u=str(v.get('url') or '')
+        if v.get('cat') not in PUBDOC or not re.match(r"^https://(drive|docs)\.google\.com/",u):continue
+        nm=str(v.get('name') or '').strip()
+        if not nm or BANNED.search(nm):continue
+        out.append(dict(name=nm[:120],cat=v['cat'],date=v.get('date','') if DATE.match(str(v.get('date') or '')) else '',url=u))
+    return sorted(out,key=lambda d:(d['cat'],d['name']))
+amcfg=cfgof(L('am_config.json'),dict(piers=46,ramps=2,rw=1,ups=0,uw=5))
+am['raw']=dict(cfg=amcfg,piers=AP,prog=rawprog(amp),hold=holds(L('am_prog.json')),targets=targets(L('am_piers.json')),
+  uc=ucraw(L('am_ucomp.json')),um=umraw(L('am_umeta.json')),rch=urraw(L('am_ureach.json')),sched=schraw(L('am_sched.json')),docs=docsraw(L('am_docs.json')))
+fscfg=cfgof(L('fs_config.json'),dict(piers=6,ramps=2,rw=1,ups=0,uw=5))
+fs['raw']=dict(cfg=fscfg,piers=FP,prog=rawprog(FSPROG),hold=holds(L('fs_prog.json')),targets=targets(L('fs_piers.json')),
+  uc=ucraw(L('fs_ucomp.json')),um=umraw(L('fs_umeta.json')),rch=urraw(L('fs_ureach.json')),docs=docsraw(L('fs_docs.json')))
+KEEP=("s","k","g","no","ord","st","pct","done","total","unit","ps","pf","as","af","tgt")
+kacts=[]
+for r in L('ky_acts.json'):
+    v=r['data']
+    if v.get('s') not in ("idl","yjn"):continue
+    a={k:v[k] for k in KEEP if k in v and v[k] not in (None,"")}
+    for k in ("ps","pf","as","af","tgt"):
+        if k in a and not DATE.match(str(a[k])):del a[k]
+    for k in ("pct","done","total","ord"):
+        if k in a:a[k]=num(a[k])
+    if a.get('unit') and not SAFE.match(str(a['unit'])):del a['unit']
+    a['name']=GFIX.get((v.get('s'),v.get('g')),clean(v.get('name',''))) if v.get('k')=='g' else clean(v.get('name',''))
+    if BANNED.search(a['name']):a['name']="Activity "+str(v.get('no',''))
+    kacts.append(a)
+kprog={}
+for r in L('ky_prog.json'):
+    kprog[r['id']]={"p":num(r['data'].get('p'))}
+    if r['data'].get('h'):kprog[r['id']]["h"]=True
+KYRAW=dict(cfg=kc,acts=kacts,prog=kprog,targets=targets(L('ky_ptarget.json')),uc=ucraw(L('ky_ucomp.json')),um=umraw(L('ky_umeta.json')),
+  rch=urraw(L('ky_ureach.json')),sched=schraw(L('ky_sched.json')),docs=docsraw(L('ky_docs.json')))
+DATA=dict(updated=UPD,am=am,fs=fs,ky=ky,kyraw=KYRAW)
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 tpl=open(os.path.join(root,'tools','template.html')).read()
-open(os.path.join(root,'index.html'),'w').write(tpl.replace('/*DATA*/null',json.dumps(DATA,ensure_ascii=False)))
+OUT=tpl.replace('/*DATA*/null',json.dumps(DATA,ensure_ascii=False).replace("</","<\\/"))
+# privacy self-check: no banned words, no remark / name / free-text value from the dumps may reach the page
+bad=[m.group(0) for m in BANNED.finditer(OUT)]
+FREE=("r","rem","by","ub","desc","issue","work","remark","agency","with","loc","piers","dep")
+for f in os.listdir(D):
+    if not f.endswith('.json'):continue
+    for r in L(f):
+        v=r.get('data',r) if isinstance(r,dict) else {}
+        for k in FREE:
+            t=v.get(k) if isinstance(v,dict) else None
+            t=t.strip() if isinstance(t,str) else ''
+            if (len(t)>=12 or (len(t)>=8 and ' ' in t)) and t in OUT:bad.append(f+":"+k)
+if bad:
+    print("PRIVACY CHECK FAILED, index.html not written:",sorted(set(bad))[:20]);sys.exit(2)
+open(os.path.join(root,'index.html'),'w').write(OUT)
 print("built",UPD,"AM",am_over,"FS",fs_over,"KY",[k['pc'] for k in ky])

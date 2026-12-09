@@ -8,11 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-:root{--bg:#f3f5f1;--card:#fff;--tx:#16231c;--mut:#5d6e64;--line:#dbe3d9;--pri:#0f6b4d;--ok:#2e8b57;--warn:#c77d0a;--chip:#e7eee8;--c1:#c2661f;--c2:#0f6b4d;--c3:#3d5bd9;--hero:#0f3d2e;--herotx:#f2f7f3;--herom:#a9c4b6;--ring:#7fe0b0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1511;--card:#15201a;--tx:#e5eee8;--mut:#93a89b;--line:#26362d;--pri:#2fae7c;--ok:#52c58a;--warn:#e8a93d;--chip:#1e2c24;--c1:#e08a4a;--c2:#4fc08f;--c3:#8aa4ff;--hero:#123a2c}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1511;--card:#15201a;--tx:#e5eee8;--mut:#93a89b;--line:#26362d;--pri:#2fae7c;--ok:#52c58a;--warn:#e8a93d;--chip:#1e2c24;--c1:#e08a4a;--c2:#4fc08f;--c3:#8aa4ff;--hero:#123a2c}
+:root{--bg:#f3f5f1;--card:#fff;--tx:#16231c;--mut:#5d6e64;--line:#dbe3d9;--pri:#0f6b4d;--ok:#2e8b57;--warn:#c77d0a;--bad:#c0392b;--chip:#e7eee8;--c1:#c2661f;--c2:#0f6b4d;--c3:#3d5bd9;--ce:#7a5ab8;--h1:#f6e3b4;--h2:#d98e04;--hero:#0f3d2e;--herotx:#f2f7f3;--herom:#a9c4b6;--ring:#7fe0b0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1511;--card:#15201a;--tx:#e5eee8;--mut:#93a89b;--line:#26362d;--pri:#2fae7c;--ok:#52c58a;--warn:#e8a93d;--bad:#ef7a6c;--chip:#1e2c24;--c1:#e08a4a;--c2:#4fc08f;--c3:#8aa4ff;--ce:#b49cf0;--h1:#4a3d1c;--h2:#c98a1a;--hero:#123a2c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1511;--card:#15201a;--tx:#e5eee8;--mut:#93a89b;--line:#26362d;--pri:#2fae7c;--ok:#52c58a;--warn:#e8a93d;--bad:#ef7a6c;--chip:#1e2c24;--c1:#e08a4a;--c2:#4fc08f;--c3:#8aa4ff;--ce:#b49cf0;--h1:#4a3d1c;--h2:#c98a1a;--hero:#123a2c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header.top{background:var(--hero);color:var(--herotx);padding-block:28px 22px}
 header.top .eyebrow{color:var(--herom)}
@@ -22,22 +23,33 @@ h1{font-size:clamp(22px,4vw,32px);margin:4px 0 6px;text-wrap:balance}
 .num{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:20px}
 .sum a{display:block;text-decoration:none;color:var(--herotx);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
-.sum a:hover{background:rgba(255,255,255,.12)}
+.sum a:hover,.sum a.on{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35)}
 .sum b{display:block;font-size:30px;line-height:1.1;margin-top:6px}
 .sum .bar{background:rgba(255,255,255,.16);margin-top:10px}.sum .bar i{background:var(--ring)}
 .sum small{color:var(--herom);font-size:12.5px}
+@media (max-width:620px){header.top{padding-block:18px 14px}.sum{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}.sum a{padding:9px 10px}.sum small{display:none}.sum b{font-size:20px;margin-top:0}.sum span{font-size:11.5px;display:block;line-height:1.2}.sum .bar{margin-top:6px;height:6px}}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
-nav.tabs a{flex:0 0 auto;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:13.5px}
-nav.tabs a.on{background:var(--pri);border-color:var(--pri);color:#fff}
-section{padding-block:22px 8px}
+nav.tabs .wrap{display:flex;flex-direction:column;gap:6px;padding-block:8px}
+.trow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.trow a{flex:0 0 auto;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:13.5px}
+.trow a.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.trow.subrow a{font-size:12.5px;padding:6px 11px;border-radius:9px}
+.trow.subrow a.on{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+section{padding-block:18px 8px}
 h2{font-size:21px;margin:0 0 4px;text-wrap:balance}
-.sub{color:var(--mut);font-size:13.5px;margin:0 0 14px;max-width:70ch}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 14px;max-width:75ch}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px;min-width:0}
 .card h3{font-size:15px;margin:0 0 10px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px}
+.u2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:12px}
+.u2 .card{margin:0}
 @media (max-width:760px){.cols{grid-template-columns:1fr}}
 .hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.herocard{background:var(--hero);color:var(--herotx);border-color:transparent}
+.herocard .facts span,.herocard .eyebrow,.herocard .gm small,.herocard .ring .v span{color:var(--herom)}
+.herocard .bar{background:rgba(255,255,255,.16)}
+.herocard .gm .e i{background:#c9b6ff}.herocard .gm .f i{background:#ffb454}.herocard .gm .s i{background:#7fe0b0}.herocard .gm .u i{background:#9db4ff}
+.herocard .bad{color:#ffb4a8}.herocard .ok{color:#7fe0b0}
 .ring{position:relative;width:132px;height:132px;flex:0 0 auto}
 .ring .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .ring .v b{font-size:28px;line-height:1}.ring .v span{font-size:11px;color:var(--mut)}
@@ -45,38 +57,88 @@ h2{font-size:21px;margin:0 0 4px;text-wrap:balance}
 .facts b{display:block;font-size:19px}.facts span{font-size:12px;color:var(--mut)}
 .bar{height:9px;background:var(--line);border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--pri);border-radius:6px}
-.gm{display:grid;grid-template-columns:minmax(0,150px) 1fr 52px;gap:10px;align-items:center;margin:9px 0;font-size:13.5px}
+.gm{display:grid;grid-template-columns:minmax(0,170px) 1fr 52px;gap:10px;align-items:center;margin:9px 0;font-size:13.5px}
 .gm small{display:block;color:var(--mut);font-size:11.5px}
 .gm b{text-align:right}
-.gm .f i{background:var(--c1)}.gm .s i{background:var(--c2)}.gm .u i{background:var(--c3)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gm .e i{background:var(--ce)}.gm .f i{background:var(--c1)}.gm .s i{background:var(--c2)}.gm .u i{background:var(--c3)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .tile{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);min-width:0}
 .tile .row{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
 .seg{display:flex;gap:2px;margin:8px 0 6px}
 .seg span{flex:1;height:7px;border-radius:2px;background:var(--line);overflow:hidden}
 .seg span i{display:block;height:100%}
 .seg span:nth-child(1) i{background:var(--c1)}.seg span:nth-child(2) i{background:var(--c2)}.seg span:nth-child(3) i{background:var(--c3)}
-.tile .st{font-size:11.5px;color:var(--mut);overflow-wrap:anywhere}
+.tile .bar{height:7px;margin:8px 0 6px}
+.tile .st{font-size:11.5px;color:var(--mut);overflow-wrap:anywhere;line-height:1.3}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:10px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.ur{margin:10px 0}.ur .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:5px}
-details.grp{border-top:1px solid var(--line);padding:10px 0}
-details.grp:first-of-type{border-top:0}
-details.grp summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:6px 12px;align-items:center}
-details.grp summary::-webkit-details-marker{display:none}
-details.grp summary .t{font-weight:600;font-size:14px}
-details.grp summary .m{font-size:12px;color:var(--mut)}
-details.grp summary .bar{grid-column:1/-1}
-details.grp summary b{text-align:right}
-.al{list-style:none;margin:10px 0 0;padding:0}
-.al li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:13px;align-items:baseline}
-.al li .n{color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mut{color:var(--mut);font-size:12.5px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
 .tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;background:var(--chip);white-space:nowrap}
-.tag.ok{background:var(--ok);color:#fff}.tag.w{background:var(--warn);color:#fff}
-.ms{font-weight:600}
-.struct h3{display:flex;justify-content:space-between;gap:10px}
+.tag.ok{background:var(--ok);color:#fff}.tag.w{background:var(--h1);color:var(--tx)}.tag.bad{background:var(--bad);color:#fff}.tag.ip{background:var(--warn);color:#fff}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.hm{border-collapse:collapse}
+.hm td{padding:0;border:0}.hm td.a{text-align:left;padding:4px 10px 4px 0;white-space:nowrap;font-size:12.5px}
+.hm .c{width:40px;height:24px;display:grid;place-items:center;font-size:11px;border-radius:4px;border:2px solid var(--card)}
+.hm .c0{background:var(--line);color:var(--mut)}.hm .c1{background:var(--h1);color:var(--tx)}.hm .c2{background:var(--h2);color:#fff}.hm .c3{background:var(--ok);color:#fff}.hm .ch{background:var(--bad);color:#fff}.hm .cx{background:transparent}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chips button{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
+.chips button small{display:block;font-size:10.5px;opacity:.75}
+.chips button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.act{display:grid;grid-template-columns:minmax(0,1fr) 110px 46px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.act:first-of-type{border-top:0}
+.act .q{font-size:11.5px;color:var(--mut)}
+.act b{text-align:right}
+@media (max-width:520px){.act{grid-template-columns:minmax(0,1fr) 46px}.act .bar{grid-column:1/-1;grid-row:2}}
+.att{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+.att:first-of-type{border-top:0}
+.dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:6px;background:var(--bad)}.dot.w{background:var(--warn)}.dot.g{background:var(--ok)}
+.uc{display:grid;grid-template-columns:minmax(0,1fr) 120px 110px 46px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.uc:first-of-type{border-top:0}.uc b{text-align:right}
+@media (max-width:560px){.uc{grid-template-columns:minmax(0,1fr) 46px}.uc .bar{grid-column:1/-1}.uc .q{grid-column:1/-1;grid-row:2}}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:12px}
+.ub{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.ub b{display:block;font-size:20px;margin-top:4px}.ub small{display:block;color:var(--mut);font-size:11.5px}
+.sbar{position:relative;height:8px;background:var(--line);border-radius:5px;margin:8px 0}
+.sbar i{position:absolute;top:0;bottom:0;border-radius:5px}
+.sbar i.sp{background:var(--h2);opacity:.55}.sbar i.sd{background:var(--ok)}.sbar i.sn{width:2px;background:var(--bad);top:-3px;bottom:-3px;border-radius:0}
+details.sch{border-left:5px solid var(--line);padding-left:12px}
+details.sch>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+details.sch>summary::-webkit-details-marker{display:none}
+details.sch>summary .sh{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mi{border-top:1px solid var(--line);padding:8px 0}
+.mi .mr{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-size:13.5px}
+.mi .mut{font-size:11.5px}
+.sbtns{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.sbtns button{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:13.5px;cursor:pointer}
+.sbtns button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.pertw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:6px}
+.pertw svg{display:block;max-width:none}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--chip);border-radius:10px;padding:8px;text-align:center;min-width:0}
+.kpi b{display:block;font-size:19px}.kpi span{font-size:11.5px;color:var(--mut)}
+.flash{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--chip);border:1px solid var(--line);margin-bottom:12px}.flash b{color:var(--pri);font-size:18px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.drow:first-of-type{border-top:0}
+.drow a{padding:8px 14px;border-radius:9px;background:var(--pri);color:#fff;text-decoration:none;font-size:13px;white-space:nowrap}
+.grp{border-top:1px solid var(--line);padding:10px 0}
+.grp:first-of-type{border-top:0}
+.grp summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:28px minmax(0,1fr) 54px;gap:6px 10px;align-items:center}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary .k{width:24px;height:24px;border-radius:6px;background:var(--chip);display:grid;place-items:center;font-size:12px;font-weight:600}
+.grp[open] summary .k{background:var(--pri);color:#fff}
+.grp summary .t{font-weight:600;font-size:14px}.grp summary .t small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.grp summary b{text-align:right}
+.grp summary .bar{grid-column:2/-1;height:5px}
+.al{list-style:none;margin:8px 0 0 38px;padding:0}
+.al li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;padding:7px 0;border-top:1px dashed var(--line);font-size:13px;align-items:baseline}
+.al li .n{color:var(--mut);font-size:12px}
+.al li small{display:block;color:var(--mut);font-size:11.5px}
+.ms{font-style:italic}
 footer{color:var(--mut);font-size:12.5px;padding-block:24px 40px;border-top:1px solid var(--line);margin-top:20px}
 .note{font-size:12.5px;color:var(--mut)}
+a{color:var(--pri)}
 </style>
 </head>
 <body>
@@ -86,43 +148,475 @@ footer{color:var(--mut);font-size:12.5px;padding-block:24px 40px;border-top:1px 
 <p class="lede">Physical progress of the flyover, underpass and bridge works as recorded on site. Updated <span id="upd"></span>.</p>
 <div class="sum" id="sum"></div>
 </div></header>
-<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+<nav class="tabs"><div class="wrap"><div class="trow" id="tabs"></div><div class="trow subrow" id="subtabs"></div></div></nav>
 <main class="wrap" id="main"></main>
-<footer><div class="wrap">Progress percentages are weighted by activity and are indicative. Figures are compiled from site progress entries and may be revised after measurement. Structure counts and dates follow the approved programmes.</div></footer>
+<footer><div class="wrap">Progress percentages are weighted by activity and are indicative. Figures are compiled from site progress entries and may be revised after measurement. Schematics are not to scale. Structure counts and dates follow the approved programmes.</div></footer>
 <script>
+(function(){
+"use strict";
 var D=/*DATA*/null;
+/* ---------------- shared helpers ---------------- */
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-function fd(s){if(!s)return"";var a=s.split("-");return(+a[2])+" "+MON[+a[1]-1]+" "+a[0]}
-function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function bar(p,c){return '<div class="bar'+(c?' '+c:'')+'"><i style="width:'+Math.min(100,p)+'%"></i></div>'}
-function ring(p){var C=2*Math.PI*54,o=C*(1-Math.min(100,p)/100);return '<div class="ring"><svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="66" cy="66" r="54" fill="none" stroke="var(--pri)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'" transform="rotate(-90 66 66)"/></svg><div class="v"><b class="num">'+p+'%</b><span>overall</span></div></div>'}
-function stages(S,n){return S.map(function(s,i){return '<div class="gm"><span>'+s.n+'<small>'+s.st+' of '+n+' started, '+s.cm+' complete</small></span>'+bar(s.pc,["f","s","u"][i])+'<b class="num">'+s.pc+'%</b></div>'}).join("")}
-function tiles(T){return '<div class="tiles">'+T.map(function(t){return '<div class="tile"><div class="row"><b>'+e(t.id)+'</b><span class="num">'+t.pc+'%</span></div><div class="seg">'+t.g.map(function(g){return '<span><i style="width:'+g+'%"></i></span>'}).join("")+'</div><div class="st">'+(t.stage=="Complete"?'Complete':'Now: '+e(t.stage))+'</div></div>'}).join("")+'</div><div class="legend"><span><i style="background:var(--c1)"></i>Foundation</span><span><i style="background:var(--c2)"></i>Substructure</span><span><i style="background:var(--c3)"></i>Superstructure</span></div>'}
-var P=[
- {id:"allwyn",n:"Allwyn – Miyapur",full:"Allwyn X Road – Miyapur X Road grade separators",pc:D.am.over,sub:"6-lane flyover and two 3-lane underpasses"},
- {id:"kukatpally",n:"Kukatpally Y Jn / IDL",full:"Kukatpally Y Junction and IDL Junction flyovers",pc:null,sub:"Two flyovers with enabling works"},
- {id:"foxsagar",n:"Fox Sagar bridge",full:"Fox Sagar steel bridge",pc:D.fs.over,sub:"340 m steel composite bridge, 7 spans"}];
-var kyAll=D.ky.reduce(function(a,s){return a+s.pc},0)/D.ky.length;P[1].pc=Math.round(kyAll*10)/10;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(v){var n=Number(v);return isFinite(n)?n:0}
+function fd(s){if(!s)return"–";var a=s.split("-");return(+a[2])+" "+MON[+a[1]-1]+" "+a[0]}
+function fdt(s){if(!s)return"";var a=s.split("-");return(+a[2])+" "+MON[+a[1]-1]+" "+a[0].slice(2)}
+function fsh(s){var a=s.split("-");return(+a[2])+" "+MON[+a[1]-1]}
+function dnum(s){var a=s.split("-");return Date.UTC(+a[0],+a[1]-1,+a[2])/864e5}
+function dstr(n){var d=new Date(n*864e5);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function r1(x){return Math.round(x*10)/10}
+function bar(p,c){return '<div class="bar'+(c?' '+c:'')+'"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i></div>'}
+function ring(p,hero){var C=2*Math.PI*54,o=C*(1-Math.min(100,p)/100);return '<div class="ring"><svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="54" fill="none" stroke="'+(hero?'rgba(255,255,255,.18)':'var(--line)')+'" stroke-width="12"/><circle cx="66" cy="66" r="54" fill="none" stroke="'+(hero?'var(--ring)':'var(--pri)')+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'" transform="rotate(-90 66 66)"/></svg><div class="v"><b class="num">'+p+'%</b><span>overall</span></div></div>'}
+function col(p){return p>=99.95?"var(--ok)":p>0?"var(--warn)":"var(--mut)"}
+function chf(m){m=Math.round(m);return Math.floor(m/1000)+"+"+String(m%1000).padStart(3,"0")}
+function strip(s){return String(s).replace(/&amp;/g,"&")}
+function gm(rows){return rows.map(function(b){return '<div class="gm"><span>'+b[0]+'<small>'+b[3]+'</small></span>'+bar(b[2],b[1])+'<b class="num">'+b[2]+'%</b></div>'}).join("")}
+var LEG='<div class="legend"><span><i style="background:var(--c1)"></i>Foundation</span><span><i style="background:var(--c2)"></i>Substructure</span><span><i style="background:var(--c3)"></i>Superstructure</span></div>';
+var HLEG='<div class="legend"><span><i style="background:var(--line)"></i>Not started</span><span><i style="background:var(--h1)"></i>Under 50%</span><span><i style="background:var(--h2)"></i>50% or more</span><span><i style="background:var(--ok)"></i>Done</span><span><i style="background:var(--bad)"></i>H = on hold</span></div>';
+var SLEG='<div class="mut" style="margin-top:6px"><span style="color:var(--mut)">●</span> Not started &nbsp; <span class="warn">●</span> In progress &nbsp; <span class="ok">●</span> Completed</div>';
+function stTag(p,h){return h?'<span class="tag bad">On hold</span>':p>=100?'<span class="tag ok">Done</span>':p>0?'<span class="tag ip">In progress</span>':'<span class="tag">Not started</span>'}
+
+/* Generic progress model over {unit:{act:{p}}} with hold lists */
+function Model(raw,Afn){
+ var M={};
+ M.pa=function(u,a){var x=(raw.prog[u]||{})[a]||{},h=(raw.hold[u]||[]).indexOf(a)>=0;return{p:num(x.p),h:h}};
+ M.prog=function(u){var t=0;Afn(u).forEach(function(a){t+=a[2]*M.pa(u,a[0]).p/100});return r1(t)};
+ M.stage=function(u){var L=Afn(u);for(var i=0;i<L.length;i++)if(M.pa(u,L[i][0]).p<100)return L[i];return null};
+ M.status=function(u,a){var x=M.pa(u,a);return x.h?"Hold":x.p>=100?"Done":x.p>0?"In progress":"Not started"};
+ return M}
+
+/* Utilities engine (same formulas as the progress pages) */
+function Util(UTL,RDEF,raw){
+ var uc=raw.uc||{},um=raw.um||{},rch=raw.rch||{},U={UTL:UTL};
+ U.rGet=function(id){var d=RDEF[id]||{name:id,start:0,end:0},x=rch[id]||{};return{name:x.name||d.name,start:x.start!=null&&(x.start||x.end)?+x.start:d.start,end:x.end!=null&&(x.start||x.end)?+x.end:d.end}};
+ U.rLen=function(u,r){if(u.id=="duct"){var d=U.rGet("duct_"+r);return Math.max(0,d.end-d.start)}var m=um[u.id]||{};return num(m.len)>0?num(m.len):(u.len||0)};
+ U.ukey=function(u,r,c){return u.id+"_"+(r?r+"_":"")+c[0]};
+ U.ucGet=function(u,r,c){var x=uc[U.ukey(u,r,c)]||{};return{done:num(x.done),total:c[2]=="m"&&c[3]==null?U.rLen(u,r):(num(x.total)||c[3]||0)}};
+ U.rPct=function(u,r){var s=0,n=0;u.comps.forEach(function(c){var x=U.ucGet(u,r,c);if(x.total>0){s+=Math.min(1,x.done/x.total);n++}});return n?Math.round(s/n*1000)/10:0};
+ U.uPct=function(u){var sw=0,sl=0;u.reaches.forEach(function(r){var L=u.id=="duct"?U.rLen(u,r):1;sw+=U.rPct(u,r)*L;sl+=L});return sl?r1(sw/sl):0};
+ U.uCur=function(u){var out=[];u.reaches.forEach(function(r){var nm=u.id=="duct"?U.rGet("duct_"+r).name+": ":"",f=null;for(var i=0;i<u.comps.length;i++){var c=u.comps[i],x=U.ucGet(u,r,c);if(x.total>0&&x.done<x.total){f=strip(c[1])+" "+x.done+" of "+x.total+" "+c[2];break}}out.push(nm+(f||"complete or not yet set"))});return out.join(" · ")};
+ U.grp=function(list){var sl=0,sw=0;list.forEach(function(u){var L=U.rLen(u,"");sl+=L;sw+=L*U.uPct(u)});return sl?r1(sw/sl):0};
+ U.meta=function(id){return um[id]||{}};
+ return U}
+function utilCards(U){return '<div class="u2">'+U.UTL.map(function(u){var p=U.uPct(u);return '<div class="card"><div class="eyebrow">Utility shifting</div><div class="row" style="margin-top:4px"><b style="font-size:14px">'+esc(u.name)+'</b><span class="num">'+p+'%</span></div><div style="margin:8px 0">'+bar(p)+'</div><div class="mut">'+esc(U.uCur(u))+'</div></div>'}).join("")+'</div>'}
+function utilDetail(U,u){
+ var m=U.meta(u.id),duct=u.id=="duct",p=U.uPct(u);
+ var h='<div class="card"><div class="row"><h3 style="margin:0">'+esc(u.name)+'</h3><b class="num">'+p+'%</b></div><div style="margin:8px 0">'+bar(p)+'</div>'+
+  '<div class="mut">'+(u.sub?esc(u.sub)+' · ':'')+(duct?'':'Length '+(U.rLen(u,"")||'not yet set')+(U.rLen(u,"")?' m':'')+' · ')+(m.plan?'Target '+fd(m.plan):'No target date set')+(m.block?' · <span class="bad">Holding up structure work</span>':'')+'</div>'+(u.note?'<div class="mut" style="margin-top:6px"><b>Status:</b> '+esc(u.note)+'</div>':'');
+ u.reaches.forEach(function(r){
+  var L=U.rLen(u,r);
+  if(duct){var d=U.rGet("duct_"+r);h+='<div class="row" style="margin-top:14px"><b>'+esc(d.name)+'</b><span class="num">'+U.rPct(u,r)+'%</span></div><div class="mut">'+(u.chain?'CH '+chf(d.start)+' to CH '+chf(d.end):d.start+' m to '+d.end+' m')+' · '+L+' m</div>'}
+  h+='<div style="margin-top:6px">'+u.comps.map(function(c){var x=U.ucGet(u,r,c),pc=x.total>0?Math.min(100,Math.round(x.done/x.total*1000)/10):0;
+   return '<div class="uc"><span>'+c[1]+'</span><span class="q num mut">'+(x.total>0?x.done+' / '+x.total+' '+c[2]:'total not set')+'</span>'+bar(pc)+'<b class="num">'+pc+'%</b></div>'}).join("")+'</div>'});
+ return h+'</div>'}
+function stripCard(U,title,chain){
+ var u=U.UTL[0],rs=u.reaches.map(function(r){return U.rGet("duct_"+r)});
+ var lo=Math.min.apply(null,rs.map(function(d){return d.start})),hi=Math.max.apply(null,rs.map(function(d){return d.end}));
+ if(chain){lo=Math.floor(lo/100)*100;hi=Math.ceil(hi/100)*100}if(hi<=lo)hi=lo+100;
+ var X0=200,X1=1060,RH=24,TOP=58,H=TOP+u.comps.length*RH+34;function X(m){return X0+(m-lo)/(hi-lo)*(X1-X0)}
+ var M='font-size:10px;fill:var(--mut)',S='font-size:11px;fill:var(--tx)',v='<svg viewBox="0 0 1100 '+H+'" width="1100" height="'+H+'" role="img" aria-label="Utility duct progress by length">';
+ if(chain)for(var m=lo;m<=hi;m+=200)v+='<line x1="'+X(m)+'" y1="'+(TOP-8)+'" x2="'+X(m)+'" y2="'+(H-30)+'" style="stroke:var(--line);stroke-width:1"/><text x="'+X(m)+'" y="'+(H-14)+'" text-anchor="middle" style="'+M+'">CH '+chf(m)+'</text>';
+ u.reaches.forEach(function(r){var d=U.rGet("duct_"+r),L=U.rLen(u,r);if(L<=0)return;var xm=(X(d.start)+X(d.end))/2;
+  v+='<line x1="'+X(d.start)+'" y1="40" x2="'+X(d.end)+'" y2="40" style="stroke:var(--pri);stroke-width:2"/><text x="'+xm+'" y="32" text-anchor="middle" style="'+S+'">'+esc(d.name)+' · '+U.rPct(u,r)+'%</text><text x="'+xm+'" y="52" text-anchor="middle" style="'+M+'">'+(chain?chf(d.start)+' to '+chf(d.end):d.start+' to '+d.end+' m')+' · '+L+' m</text>'});
+ u.comps.forEach(function(c,i){var y=TOP+i*RH;v+='<text x="0" y="'+(y+13)+'" style="'+S+'">'+c[1]+'</text>';
+  u.reaches.forEach(function(r){var d=U.rGet("duct_"+r),L=U.rLen(u,r),x=U.ucGet(u,r,c);if(L<=0)return;var w=X(d.end)-X(d.start),f=x.total>0?Math.min(1,x.done/x.total):0;
+   v+='<rect x="'+X(d.start)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="16" rx="2" style="fill:var(--line)"/>';if(f>0)v+='<rect x="'+X(d.start)+'" y="'+y+'" width="'+(w*f).toFixed(1)+'" height="16" rx="2" style="fill:'+col(f*100)+'"/>';
+   v+='<text x="'+(X(d.start)+w/2)+'" y="'+(y+12)+'" text-anchor="middle" style="font-size:10px;fill:var(--tx)">'+(c[2]=="m"?x.done+' / '+x.total+' m':(x.total>0?x.done+' / '+x.total+' nos':'not set'))+'</text>'})});
+ return '<div class="card"><h3>'+title+'</h3><div class="scroll">'+v+'</svg></div><div class="mut">Each row is a work component. Each bar is one stretch of the duct, placed along its length and filled in proportion to the work done.</div></div>'}
+function docsView(list,note){
+ var C=["GAD","Structural design","Drawings","Programme & PERT"],h='<div class="card"><h3>Documents</h3><div class="mut">'+(note||'General arrangement drawings, approved designs, drawings and the work programme. Links open in Google Drive.')+'</div></div>';
+ if(!list.length)return h+'<div class="card mut">No drawings or programme documents have been added for this work yet.</div>';
+ C.forEach(function(c){var L=list.filter(function(d){return d.cat==c});if(!L.length)return;
+  h+='<div class="card"><h3>'+esc(c)+' ('+L.length+')</h3>'+L.map(function(d){return '<div class="drow"><div style="min-width:0"><div style="font-weight:500;overflow-wrap:anywhere">'+esc(d.name)+'</div><div class="mut">'+(d.date?'Added '+fd(d.date)+' · ':'')+'Google Drive</div></div><a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">Open</a></div>'}).join("")+'</div>'});
+ return h}
+function matrix(M,units,ACTS,labf,skip){
+ var h='<div class="scroll"><table class="hm"><tr><td class="a"></td>'+units.map(function(u){return '<td class="num mut" style="text-align:center;font-size:11px">'+esc(labf(u))+'</td>'}).join("")+'</tr>';
+ ACTS.forEach(function(a,i){h+='<tr><td class="a">'+a[1]+'</td>'+units.map(function(u){if(skip&&skip(u,i))return '<td><div class="c cx"></div></td>';var x=M.pa(u,a[0]),c=x.h?"ch":x.p>=100?"c3":x.p>=50?"c2":x.p>0?"c1":"c0";return '<td><div class="c num '+c+'">'+(x.h?"H":x.p)+'</div></td>'}).join("")+'</tr>'});
+ return h+'</table></div>'+HLEG}
+function unitCard(M,u,A,G,title,targets){
+ var h='<div class="card"><div class="row"><h3 style="margin:0">'+esc(title)+'</h3><b class="num">'+M.prog(u)+'%</b></div><div style="margin:8px 0">'+bar(M.prog(u))+'</div><div class="mut">'+(targets[u]?'Target completion '+fd(targets[u])+' · ':'')+'Weighted by activity; weights shown against each step.</div>';
+ A(u).forEach(function(a,i){var x=M.pa(u,a[0]);var g=G&&G.filter(function(g){return g[1]==i})[0];
+  if(g)h+='<div class="eyebrow" style="margin:14px 0 2px">'+g[0]+'</div>';
+  h+='<div class="act"><span>'+a[1]+'<span class="q"> · weight '+a[2]+'%</span><div style="margin-top:3px">'+stTag(x.p,x.h)+'</div></span>'+bar(x.p)+'<b class="num">'+x.p+'%</b></div>'});
+ return h+'</div>'}
+function seqCard(ACTS,G,intro){
+ var h='<div class="card"><h3>Construction sequence and weights</h3><div class="mut">'+intro+'</div>';
+ ACTS.forEach(function(a,i){var g=G.filter(function(g){return g[1]==i})[0];if(g){var w=0;ACTS.slice(g[1],g[2]).forEach(function(z){w+=z[2]});h+='<div class="eyebrow" style="margin:12px 0 2px">'+g[0]+' · '+w+'% of a pier</div>'}
+  h+='<div class="act" style="grid-template-columns:28px minmax(0,1fr) 46px"><span class="num mut">'+(i+1)+'</span><span>'+a[1]+'<div class="q">QC: '+a[3]+'</div></span><b class="num">'+a[2]+'%</b></div>'});
+ return h+'</div>'}
+
+/* Schedule: bars, PERT drawing (shared) */
+function sbar(A0,B,s,e,pc){var T=B-A0,l=Math.max(0,(dnum(s)-A0)/T*100),w=Math.max(1.2,Math.min(100-l,(dnum(e)-dnum(s)+1)/T*100)),n=(dnum(today())-A0)/T*100;
+ return '<div class="sbar"><i class="sp" style="left:'+l.toFixed(1)+'%;width:'+w.toFixed(1)+'%"></i>'+(pc>0?'<i class="sd" style="left:'+l.toFixed(1)+'%;width:'+(w*Math.min(pc,100)/100).toFixed(1)+'%"></i>':'')+'<i class="sn" style="left:'+Math.max(0,Math.min(100,n)).toFixed(1)+'%"></i></div>'}
+function evState(done,pc,s,e){var td=today();if(done||pc===100)return["Done","ok"];if(pc>0)return[pc+"%","w"];if(e<td)return["Overdue","bad"];if(s<=td)return["Due now","w"];return["Upcoming",""]}
+function drawPert(ids,info,colors,heads){
+ /* info[k]={pr:[[id,type,lag]],es,ef,dur,tf,name,st,grp} */
+ var L={};function lay(k){if(L[k]!=null)return L[k];var v=0;info[k].pr.forEach(function(q){v=Math.max(v,lay(q[0])+1)});return L[k]=v}
+ ids.forEach(lay);
+ var W=198,H=66,GX=58,GY=14,cols=0,rows={},pos={};
+ ids.forEach(function(k){cols=Math.max(cols,L[k]+1)});
+ ids.slice().sort(function(a,b){return L[a]-L[b]||info[a].gi-info[b].gi||ids.indexOf(a)-ids.indexOf(b)}).forEach(function(k){rows[L[k]]=rows[L[k]]||0;pos[k]={x:12+L[k]*(W+GX),y:12+rows[L[k]]*(H+GY)};rows[L[k]]++});
+ var mr=0;for(var q in rows)mr=Math.max(mr,rows[q]);
+ var SW=24+cols*(W+GX)-GX,SH=24+mr*(H+GY)-GY,e='',n='';
+ ids.forEach(function(k){info[k].pr.forEach(function(pp){var p=pp[0],a=pos[p],b=pos[k],x1=a.x+W,y1=a.y+H/2,x2=b.x,y2=b.y+H/2,cr=info[p].tf==0&&info[k].tf==0;
+  e+='<path d="M'+x1+' '+y1+' C'+(x1+GX/2)+' '+y1+' '+(x2-GX/2)+' '+y2+' '+x2+' '+y2+'" fill="none" stroke="'+(cr?'var(--bad)':colors[info[p].grp])+'" stroke-width="'+(cr?3.2:1.8)+'" opacity="'+(cr?1:.5)+'" marker-end="url(#'+(cr?'ahc':'ah')+')"/>'+(pp[1]&&pp[1]!="FS"?'<text x="'+(x2-30)+'" y="'+(y2-5)+'" font-size="9" style="fill:var(--mut)">'+pp[1]+(pp[2]?'+'+pp[2]:'')+'</text>':'')})});
+ ids.forEach(function(k){var a=info[k],p=pos[k],g=colors[a.grp],cr=a.tf==0,nm=a.name,l1=nm,l2="";
+  var sc=a.st[1]=="ok"?"#2e8b57":a.st[1]=="bad"?"#c0392b":a.st[1]=="w"?"#e8a93d":"#9aa8a0";
+  if(nm.length>27){var cut=nm.lastIndexOf(" ",26);l1=nm.slice(0,cut>8?cut:26);l2=nm.slice(l1.length).trim();if(l2.length>28)l2=l2.slice(0,27)+"…"}
+  n+='<g transform="translate('+p.x+','+p.y+')"><rect width="'+W+'" height="'+H+'" rx="11" style="fill:var(--card)" stroke="'+(cr?'var(--bad)':g)+'" stroke-width="'+(cr?3:2)+'"/><path d="M0 11a11 11 0 0 1 11-11h'+(W-22)+'a11 11 0 0 1 11 11v8H0z" fill="'+g+'"/>'+
+   '<text x="10" y="14" font-size="10.5" font-weight="700" fill="#fff">'+esc(k)+' · '+esc(String(heads[a.grp]||"").slice(0,24))+'</text><circle cx="'+(W-12)+'" cy="9.5" r="5" fill="'+sc+'" stroke="#fff" stroke-width="1.5"/>'+
+   '<text x="10" y="34" font-size="11.5" font-weight="600" style="fill:var(--tx)">'+esc(l1)+'</text>'+(l2?'<text x="10" y="46" font-size="11.5" font-weight="600" style="fill:var(--tx)">'+esc(l2)+'</text>':'')+
+   '<text x="10" y="'+(l2?60:50)+'" font-size="9.5" style="fill:var(--mut)">'+fsh(dstr(a.es))+(a.dur?' – '+fsh(dstr(a.ef))+' · '+a.dur+'d':' · milestone')+(cr?' · critical':' · float '+a.tf+'d')+'</text></g>'});
+ return '<div class="pertw"><svg width="'+SW+'" height="'+SH+'" viewBox="0 0 '+SW+' '+SH+'" role="img" aria-label="PERT network"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a9a92"/></marker><marker id="ahc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:var(--bad)"/></marker></defs>'+e+n+'</svg></div>'+
+  '<div class="legend"><span><i style="background:#2e8b57;border-radius:50%"></i>Done</span><span><i style="background:#e8a93d;border-radius:50%"></i>In progress / due now</span><span><i style="background:#c0392b;border-radius:50%"></i>Overdue</span><span><i style="background:#9aa8a0;border-radius:50%"></i>Upcoming</span><span><i style="background:var(--bad);height:3px;vertical-align:3px"></i>Critical path</span></div>'}
+function schHead(title,agS,agE,last,extra){
+ var A0=dnum(agS),B=dnum(agE),n=dnum(today()),el=Math.max(0,Math.round(n-A0)),rem=Math.max(0,Math.round(B-n)),diff=Math.round(dnum(last)-B);
+ return '<div class="card"><h3>'+title+'</h3><div class="mut">Agreement '+fdt(agS)+' to '+fdt(agE)+'. '+el+' days elapsed, '+rem+' days remaining ('+Math.min(100,Math.round(el/(B-A0)*100))+'% of time).'+(extra||'')+' Projected completion on current dates: <b>'+fdt(last)+'</b> '+(diff>0?'<span class="tag bad">'+diff+' days beyond agreement</span>':'<span class="tag ok">within agreement'+(diff<0?' ('+(-diff)+' days spare)':'')+'</span>')+'</div><div class="sbar" style="margin-top:10px"><i class="sp" style="left:0;width:100%"></i><i class="sd" style="left:0;width:'+Math.min(100,el/(B-A0)*100).toFixed(1)+'%"></i></div></div>'}
+
+/* ======================= ALLWYN – MIYAPUR ======================= */
+var AM=(function(){
+ var R=D.am.raw,cfg=R.cfg,PIERS=R.piers;
+ var ACTS=[["a1","Survey, marking &amp; barricading",2,"Pier centre and levels verified by total station"],["a2","Utility check &amp; clearance",2,"Underground utilities cleared before excavation"],["a3","Excavation (shoring / dewatering)",8,"Depth, side slopes or shoring, dewatering as needed"],["a4","Founding strata verification",2,"Strata and bearing capacity checked against design"],["a5","PCC / blinding",2,"Level, thickness, cube tests"],["a6","Footing reinforcement",6,"Bar bending check, cover blocks, starter bars for pier"],["a7","Footing shuttering",3,"Formwork dimensions, alignment, level and bracing"],["a7c","Footing concrete",5,"Grade and slump, continuous pour, vibration, cube samples"],["a8","Curing &amp; backfill",2,"Min curing period, compaction in layers"],["a9","Pier stem reinforcement",6,"Verticality of cage, laps or couplers, cover"],["a10","Pier stem shuttering &amp; concrete",8,"Plumb within tolerance, lift-wise concreting, cubes"],["a11","Precast pier cap casting (between piers)",4,"Mould dimensions, sleeves and ducts, cube strength before lifting"],["a11b","Pier cap erection &amp; grouting",4,"Level and alignment, temporary support, stressing and grouting records"],["a12","Pedestals &amp; bearings",3,"Pedestal level, bearing orientation as per drawing"],["a13","Curing, de-shuttering &amp; finishing",3,"Surface finish, honeycomb repair, as-built survey"],["a14","Girder casting / steel fabrication",8,"PSC: stressing records and cube strength. Composite: weld and NDT checks"],["a15","Girder transport &amp; launching / erection",8,"Traffic diversion permit, crane stability, bearing seating"],["a16","Cross girders, diaphragms &amp; shear connectors",3,"Alignment, connector spacing, bolt or weld checks"],["a17","Deck slab shuttering &amp; reinforcement",6,"Cover, bar spacing, camber and level"],["a18","Deck slab concrete &amp; curing",6,"Pour sequence, cubes, curing record"],["a19","Crash barrier, median &amp; railing",4,"Alignment, dowel bars, finish"],["a20","Expansion joints &amp; drainage spouts",2,"Joint gap as per temperature, level matching"],["a21","Wearing coat &amp; finishing",3,"Thickness, ride quality, markings"]];
+ var G=[["Foundation",0,9],["Substructure",9,15],["Superstructure",15,23]];
+ var RACTS=[["q1","Excavation &amp; foundation",20,"Levels, founding strata, PCC"],["q2","RE wall panels &amp; filling",50,"Panel alignment, reinforcement strips, compaction in layers"],["q3","Approach slab",10,"Level, reinforcement, cubes"],["q4","Crash barrier &amp; drainage",10,"Alignment, drainage outlets"],["q5","Pavement &amp; finishing",10,"Thickness, ride quality, markings"]];
+ var UACTS=[["u1","Survey, utility shifting &amp; traffic diversion",8,""],["u2","Excavation &amp; shoring",15,""],["u3","Base raft &amp; PCC",15,""],["u4","Trough / retaining walls",20,""],["u5","Cover slab (covered portion)",15,""],["u6","Drainage, sump &amp; pump house",7,""],["u7","Approach ramp walls &amp; backfill",10,""],["u8","Pavement, lighting &amp; finishing",10,""]];
+ function ramps(){var a=[];for(var i=1;i<=cfg.ramps;i++)a.push("R"+i);return a}
+ function ups(){var a=[];for(var i=1;i<=cfg.ups;i++)a.push("U"+i);return a}
+ function A(p){var c=p.charAt(0);return c=="R"?RACTS:c=="U"?UACTS:ACTS}
+ function lab(p){return p=="U1"?"U1 · Miyapur underpass":p=="U2"?"U2 · Allwyn X underpass":p=="R1"?"R1 · ramp":p=="R2"?"R2 · ramp":p}
+ var M=Model(R,A);
+ function gpct(p,g){var w=0,t=0;ACTS.slice(g[1],g[2]).forEach(function(a){w+=a[2];t+=a[2]*M.pa(p,a[0]).p/100});return w?Math.round(t/w*1000)/10:0}
+ function over(){var sp=0,sr=0,su=0;PIERS.forEach(function(p){sp+=M.prog(p)});ramps().forEach(function(p){sr+=M.prog(p)});ups().forEach(function(p){su+=M.prog(p)});var un=cfg.piers+cfg.rw*cfg.ramps+cfg.uw*cfg.ups;return{ov:r1((sp+cfg.rw*sr+cfg.uw*su)/un),un:un}}
+ var COMPS=[["ex","Excavation","m"],["pcc","PCC","m"],["rs","Raft steel","m"],["rc","Raft concrete","m"],["ws","Wall steel","m"],["wc","Wall concrete","m"],["ss","Slab steel","m"],["sc","Slab concrete","m"],["rk","Installation of racks","m"],["cl","Cable laying","m"],["cm","Commissioning","m"],["dt","Dismantling towers","nos"]];
+ var WC=[["pp","Procurement of pipes","m"],["tr","Trenching","m"],["pl","Pipe laying","m"],["jt","Jointing &amp; testing","m"],["ti","Tie-in &amp; commissioning","m"],["dc","Old line decommissioning","m"]];
+ var U=Util([{id:"duct",name:"Electrical utility duct",reaches:["r1","r2","r3"],comps:COMPS,chain:1},{id:"wtl",name:"1500 mm dia water transmission line",reaches:[""],comps:WC},{id:"w300",name:"300 mm dia water line",reaches:[""],comps:WC},{id:"w150",name:"150 mm dia water line",reaches:[""],comps:WC}],
+  {duct_r1:{name:"Location 1",start:990,end:1590},duct_r2:{name:"Location 2",start:1590,end:2190},duct_r3:{name:"Location 3",start:2190,end:2780}},R);
+ var sel="P28";
+ function all(){return PIERS.concat(ramps(),ups())}
+ function dash(){
+  var o=over(),done=0,ip=0,hold=0,h='';
+  all().forEach(function(p){A(p).forEach(function(a){var s=M.status(p,a[0]);if(s=="Done")done++;else if(s=="In progress")ip++;else if(s=="Hold")hold++})});
+  h+='<div class="card herocard"><div class="hero">'+ring(o.ov,1)+'<div class="facts"><div><b class="num">'+PIERS.length+' / '+cfg.piers+'</b><span>Piers under work</span></div><div><b class="num ok">'+done+'</b><span>Activities done</span></div><div><b class="num">'+ip+'</b><span>In progress</span></div><div><b class="num'+(hold?' bad':'')+'">'+hold+'</b><span>On hold</span></div></div></div>';
+  h+='<div style="margin-top:14px"><div class="eyebrow">By stage, against all '+cfg.piers+' piers · weighted by '+o.un+' units</div>'+gm(G.map(function(g,i){var w=0,s=0;ACTS.slice(g[1],g[2]).forEach(function(a){w+=a[2];PIERS.forEach(function(p){s+=a[2]*M.pa(p,a[0]).p/100})});var st=PIERS.filter(function(p){return gpct(p,g)>0}).length,cm=PIERS.filter(function(p){return gpct(p,g)>=100}).length;return[g[0],["f","s","u"][i],r1(s/cfg.piers/w*100),st+" started, "+cm+" complete"]}))+'</div></div>';
+  h+=attn();
+  h+='<div class="card"><h3>Pier board</h3><div class="tiles">'+all().map(function(p){var s=M.stage(p),pr=M.prog(p),tg=R.targets[p],isP=A(p)===ACTS;
+   return '<div class="tile"><div class="row"><b>'+esc(lab(p).split(" · ")[0])+'</b><span class="num">'+pr+'%</span></div>'+(isP?'<div class="seg">'+G.map(function(g){return '<span title="'+g[0]+'"><i style="width:'+gpct(p,g)+'%"></i></span>'}).join("")+'</div>':bar(pr))+'<div class="st">'+(pr==0?'Not started':s?esc(strip(s[1])):'<span class="ok">Complete</span>')+(tg?'<br>Target '+fd(tg):'')+'</div></div>'}).join("")+'</div>'+LEG+'</div>';
+  h+=utilCards(U);
+  h+='<div class="card"><h3>Activity matrix</h3>'+matrix(M,PIERS,ACTS,function(p){return p})+'</div>';
+  h+='<div class="card"><h3>Project scope &amp; weighting</h3><div class="mut">Each pier counts as 1 unit, each ramp as '+cfg.rw+' and each underpass as '+cfg.uw+' (total '+o.un+' units). '+(cfg.ups?cfg.ups+' underpass(es) included.':'Underpasses at Miyapur and Allwyn X are not yet included in the %'+(cfg.ud?' (planned start '+fd(cfg.ud)+')':'')+'.')+' '+PIERS.length+' of '+cfg.piers+' piers are being tracked.</div></div>';
+  return h}
+ function attn(){var at=[];
+  all().forEach(function(p){var tg=R.targets[p];if(tg&&M.prog(p)<100&&tg<today())at.push(['bad','<b>'+esc(lab(p))+'</b> is past its target of '+fd(tg)+' at '+M.prog(p)+'%.']);A(p).forEach(function(a){if(M.pa(p,a[0]).h)at.push(['bad','<b>'+esc(lab(p))+'</b> on hold: '+a[1]])})});
+  U.UTL.forEach(function(u){var m=U.meta(u.id);if(m.block)at.push(['bad','<b>'+esc(u.name)+'</b> is holding up structure work'+(m.plan?', target '+fd(m.plan):'')+'.'])});
+  return '<div class="card"><h3>Needs attention ('+at.length+')</h3>'+(at.length?at.map(function(x){return '<div class="att"><span class="dot"></span><div>'+x[1]+'</div></div>'}).join(""):'<div class="att"><span class="dot g"></span><div>Nothing flagged. No holds, missed targets or utility hold-ups.</div></div>')+'</div>'}
+ function progress(){
+  if(all().indexOf(sel)<0)sel=PIERS[0];
+  var h='<div class="chips">'+all().map(function(p){return '<button type="button" data-sel="am:'+p+'" class="'+(p==sel?"on":"")+'">'+p+'<small>'+M.prog(p)+'%</small></button>'}).join("")+'</div>';
+  h+=unitCard(M,sel,A,A(sel)===ACTS?G:null,lab(sel),R.targets);
+  h+=seqCard(ACTS,G,'Sequence for an RCC pier on open (isolated footing) foundation, followed by the superstructure of the span it supports. Weights drive the progress %.');
+  return h}
+ function util(){
+  var W=U.UTL.slice(1);
+  var h='<div class="ugrid"><div class="ub">Electrical<small>Utility duct, 3 locations</small><b class="num">'+U.uPct(U.UTL[0])+'%</b></div><div class="ub">Water works<small>1500, 300 and 150 mm dia</small><b class="num">'+U.grp(W)+'%</b></div></div>';
+  U.UTL.forEach(function(u){h+=utilDetail(U,u)});
+  return h+stripCard(U,"Electrical utility duct, by chainage",1)}
+ /* schedule */
+ var SCH=[{"k":"m1","t":"Mobilisation, survey & drawing approvals","c":[["SUR","Topographic survey & soil investigation","2026-05-30","2026-07-14","",[],[]],["DSB","Substructure drawings & approval","2026-07-14","2026-09-14","",[],["SUR"]],["DSP","Superstructure & misc. drawings, approval","2026-07-14","2026-10-12","",[],["SUR"]],["TRF","Traffic diversion plan & barricading","2026-05-30","2026-06-30","",[],[]],["CYD","Casting yard & precast facility","2026-05-30","2026-08-16","",[],[]]]},{"k":"m2","t":"Utility shifting & site clearance","c":[["ELE","Electrical utility shifting (duct, racks, cables)","2026-05-30","2026-11-29","",[],[]],["WAT","Water line shifting (1500, 300, 150 mm dia)","2026-05-30","2026-12-31","",[],[]],["TRE","Tree felling, translocation, CA plantation","2026-05-30","2026-10-05","",[],[]]]},{"k":"m3","t":"Foundations (46 piers)","c":[["FN1","Group 1: P28 – P33 (6 piers)","2026-09-14","2027-01-14","fg1",[0,1,2,3,4,5,6,7,8],["DSB","TRF"]],["FN2","Group 2: next 20 piers","2026-10-05","2027-03-27","",[],["DSB","TRF","TRE"]],["FN3","Group 3: last 20 piers","2026-10-05","2027-03-27","",[],["DSB","TRF","TRE"]]]},{"k":"m4","t":"Substructure: pier stems & precast pier caps","c":[["SB1","Group 1: P28 – P33","2027-01-14","2027-04-06","sg1",[9,10,11,12],["FN1","CYD"]],["SB2","Group 2: next 20 piers","2027-04-06","2027-08-02","",[],["FN2","SB1"]],["SB3","Group 3: last 20 piers","2027-04-06","2027-08-02","",[],["FN3","SB1"]]]},{"k":"m5","t":"Superstructure: girders, erection & deck","c":[["GR1","Girder casting, first half","2026-10-12","2027-02-01","",[],["DSP","CYD"]],["GR2","Girder casting, second half","2027-02-01","2027-06-04","",[],["GR1"]],["ER1","Girder erection G1 spans","2027-04-06","2027-06-27","",[],["SB1","GR1"]],["ER2","Girder erection G2 and G3 spans","2027-08-02","2027-11-15","",[],["SB2","SB3","GR2","ER1"]],["DK1","Deck slab & diaphragms, first part","2027-06-27","2027-09-17","",[],["ER1"]],["DK2","Deck slab & diaphragms, second part","2027-11-15","2028-01-26","",[],["ER2","DK1"]]]},{"k":"m6","t":"Underpasses & RE wall approaches","c":[["REW","RE wall approaches (A1, A2)","2026-12-31","2027-05-05","",[],["ELE","WAT","TRF"]],["VP1","Underpass at Miyapur Jn (box + walls)","2026-12-31","2027-08-31","",[],["ELE","WAT","DSP"]],["VP2","Underpass at Allwyn Jn (box + walls)","2026-12-31","2027-09-30","",[],["ELE","WAT","DSP"]]]},{"k":"m7","t":"Finishing, testing & handover","c":[["FIN","Crash barrier, joints, drainage, wearing coat","2028-01-26","2028-03-23","",[],["DK2","REW"]],["TST","Lighting, signage, testing & handover","2028-03-23","2028-04-23","",[],["FIN","VP1","VP2"]]]}];
+ var SGL=["Mobilise & approve","Utilities","Foundations","Substructure","Superstructure","Underpass & RE wall","Finishing"],SGC=["#2f6fed","#e07a1f","#0f9d6b","#8e44ad","#d6336c","#0aa2b8","#7f8c1f"];
+ var SD=R.sched||{done:{},dates:{}},G1=["P28","P29","P30","P31","P32","P33"],sub="list";
+ function eff(c){var o=SD.dates[c[0]]||{};return[o.s||c[2],o.e||c[3]]}
+ function mspan(m){var o=SD.dates[m.k]||{},s=m.c.map(function(c){return eff(c)[0]}).sort()[0],e=m.c.map(function(c){return eff(c)[1]}).sort().slice(-1)[0];return[o.s||s,o.e||e]}
+ function avgActs(idx){var w=0,t=0,n=0;G1.forEach(function(p){if(PIERS.indexOf(p)<0)return;n++;idx.forEach(function(i){var a=ACTS[i];w+=a[2];t+=a[2]*M.pa(p,a[0]).p/100})});return n&&w?Math.round(t/w*100):null}
+ function evPct(c){if(SD.done[c[0]])return 100;if(c[4])return avgActs(c[5]);return null}
+ var A0="2026-04-29",B0="2028-04-29";
+ function sched(){
+  var last=SCH.reduce(function(a,m){var x=mspan(m)[1];return x>a?x:a},"2000-01-01");
+  var h=schHead("Schedule · Allwyn – Miyapur",A0,B0,last,"");
+  h+='<div class="sbtns"><button type="button" data-sub="am:list" class="'+(sub=="list"?"on":"")+'">Major &amp; micro events</button><button type="button" data-sub="am:pert" class="'+(sub=="pert"?"on":"")+'">PERT chart</button></div>';
+  if(sub=="pert")return h+pert();
+  SCH.forEach(function(m,mi){var sp=mspan(m),pcs=m.c.map(function(c){return evPct(c)||0}),pc=Math.round(pcs.reduce(function(a,b){return a+b},0)/m.c.length),st=m.c.every(function(c){return SD.done[c[0]]})?["Done","ok"]:evState(false,pc,sp[0],sp[1]);
+   h+='<div class="card"><details class="sch" style="border-left-color:'+SGC[mi]+'"'+(mi<3?' open':'')+'><summary><span class="sh"><b>'+(mi+1)+'. '+esc(m.t)+'</b><span class="mut">'+fdt(sp[0])+' to '+fdt(sp[1])+' · '+m.c.length+' micro events</span></span><span class="tag '+st[1]+'">'+st[0]+'</span></summary>'+sbar(dnum(A0),dnum(B0),sp[0],sp[1],pc);
+   m.c.forEach(function(c){var p=evPct(c),d=eff(c),ss=evState(SD.done[c[0]],p,d[0],d[1]),ov=SD.dates[c[0]];
+    h+='<div class="mi"><div class="mr"><div>'+esc(c[1])+'<div class="mut">'+(ov?'Current dates '+fdt(d[0])+' to '+fdt(d[1])+' · plan '+fdt(c[2])+' to '+fdt(c[3]):'Plan (PERT): '+fdt(c[2])+' to '+fdt(c[3]))+(c[4]?' · % from pier progress, P28 – P33':'')+'</div></div><span class="tag '+ss[1]+'">'+ss[0]+'</span></div></div>'});
+   h+='</details></div>'});
+  return h}
+ function pert(){
+  var ev={},ids=[],gi={};SCH.forEach(function(m,mi){m.c.forEach(function(c){ev[c[0]]=c;gi[c[0]]=mi;ids.push(c[0])})});
+  var L={};function lay(k){if(L[k]!=null)return L[k];var v=0;ev[k][6].forEach(function(q){v=Math.max(v,lay(q)+1)});return L[k]=v}ids.forEach(lay);
+  var dur={},ES={},EF={},LS={},LF={},succ={},ord=ids.slice().sort(function(a,b){return L[a]-L[b]});
+  ids.forEach(function(k){var d=eff(ev[k]);dur[k]=Math.max(1,Math.round(dnum(d[1])-dnum(d[0]))+1);succ[k]=[]});
+  ids.forEach(function(k){ev[k][6].forEach(function(q){succ[q].push(k)})});
+  ord.forEach(function(k){var m=0;ev[k][6].forEach(function(q){m=Math.max(m,EF[q])});ES[k]=m;EF[k]=m+dur[k]});
+  var fin=0;ids.forEach(function(k){fin=Math.max(fin,EF[k])});
+  ord.slice().reverse().forEach(function(k){var m=fin;succ[k].forEach(function(q){m=Math.min(m,LS[q])});LF[k]=m;LS[k]=m-dur[k]});
+  var info={},base=dnum("2026-05-30");
+  ids.forEach(function(k){var c=ev[k],d=eff(c),p=evPct(c);info[k]={pr:c[6].map(function(q){return[q,"FS",0]}),es:dnum(d[0]),ef:dnum(d[1]),dur:dur[k],tf:LS[k]-ES[k],name:c[1],st:evState(SD.done[k],p,d[0],d[1]),grp:gi[k],gi:gi[k]}});
+  var cp=ord.filter(function(k){return LS[k]-ES[k]==0}).join(" → ");
+  return '<div class="card"><h3>PERT chart</h3><div class="mut" style="margin-bottom:8px">Activities flow left to right by dependency, on current dates (planned dates where none given). The red path is the critical path with zero float. Scroll sideways to see the full chart.</div>'+drawPert(ids,info,SGC,SGL)+'<div class="legend">'+SCH.map(function(m,i){return '<span><i style="background:'+SGC[i]+'"></i>'+(i+1)+'. '+esc(m.t.split(":")[0])+'</span>'}).join("")+'</div></div><div class="card"><h3>Critical path</h3><div style="font-size:13px;overflow-wrap:anywhere">'+cp+'</div><div class="mut" style="margin-top:6px">Network length '+fin+' days on the current dates.</div></div>'}
+ function gPct(p,gi){var g=G[gi],w=0,s=0;ACTS.slice(g[1],g[2]).forEach(function(a){w+=a[2];s+=a[2]*M.pa(p,a[0]).p/100});return s/w*100}
+ function map(){
+  var N=cfg.piers,st={started:0,fdn:0,stem:0,sf:0},h='';
+  for(var i=1;i<=N;i++){var p="P"+i;if(M.prog(p)>0)st.started++;if(gPct(p,0)>=99.95)st.fdn++;if(gPct(p,1)>=99.95)st.stem++;st.sf+=gPct(p,2)/100}
+  var S='font-size:11px;fill:var(--tx)',Mm='font-size:10px;fill:var(--mut)';
+  h+='<div class="card"><h3>Completed vs total work</h3><div class="mut">Schematic, not to scale. Piers are numbered P1 to P'+N+' in order along the flyover. Only the piers under work have progress; the others show as not started. Scroll sideways to see the full length.</div><div class="kpis" style="margin-top:10px"><div class="kpi"><b class="num">'+st.started+'/'+N+'</b><span>Piers started</span></div><div class="kpi"><b class="num">'+st.fdn+'/'+N+'</b><span>Foundations done</span></div><div class="kpi"><b class="num">'+st.stem+'/'+N+'</b><span>Substructure done</span></div></div>'+SLEG+'</div>';
+  function B(t){var a=(1-t)*(1-t),b=2*(1-t)*t,c=t*t;return[a*40+b*550+c*1060,a*200+b*60+c*170]}
+  function poly(t0,t1){var o=[];for(var i=0;i<=24;i++){var q=B(t0+(t1-t0)*i/24);o.push(q[0].toFixed(1)+","+q[1].toFixed(1))}return o.join(" ")}
+  function line(t0,t1,c,w){return '<polyline points="'+poly(t0,t1)+'" style="fill:none;stroke:'+c+';stroke-width:'+w+';stroke-linecap:round;stroke-linejoin:round"/>'}
+  var T0=0.07,T1=0.93,r1p=M.prog("R1"),r2p=M.prog("R2"),svg='<svg viewBox="0 0 1100 260" width="1100" height="260" role="img" aria-label="Plan view">'+line(0,1,'var(--line)',11);
+  if(r1p>0)svg+=line(0,T0*r1p/100,col(r1p),11);if(r2p>0)svg+=line(1,1-(1-T1)*r2p/100,col(r2p),11);
+  var fr=st.sf/N;if(fr>0)svg+=line(T0,T0+(T1-T0)*fr,'var(--ok)',11);
+  [["U2","Allwyn X underpass",0.2],["U1","Miyapur underpass",0.8]].forEach(function(u){var q=B(u[2]),inc=ups().indexOf(u[0])>=0,pr=inc?M.prog(u[0]):0;svg+='<line x1="'+q[0]+'" y1="'+(q[1]-34)+'" x2="'+q[0]+'" y2="'+(q[1]+34)+'" style="stroke:'+(inc?col(pr):'var(--mut)')+';stroke-width:6;stroke-dasharray:6 4"/><text x="'+q[0]+'" y="'+(q[1]+52)+'" text-anchor="middle" style="'+Mm+'">'+u[0]+' '+u[1]+(inc?' '+pr+'%':' (planned)')+'</text>'});
+  for(var i=1;i<=N;i++){var p="P"+i,q=B(T0+(T1-T0)*(i-1)/(N-1)),pr=M.prog(p);if(PIERS.indexOf(p)>=0)svg+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="9" style="fill:none;stroke:var(--pri);stroke-width:2"/>';
+   svg+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5" style="fill:'+(pr>0?col(pr):'var(--card)')+';stroke:var(--mut);stroke-width:1.2"/>';if(i==1||i==N||i%5==0)svg+='<text x="'+q[0].toFixed(1)+'" y="'+(q[1]-14).toFixed(1)+'" text-anchor="middle" style="'+Mm+'">P'+i+'</text>'}
+  var tk=PIERS.length?PIERS[0]+' to '+PIERS[PIERS.length-1]+' (under work)':'',fi=PIERS.length?+PIERS[0].slice(1):28,la=PIERS.length?+PIERS[PIERS.length-1].slice(1):32,a28=B(T0+(T1-T0)*(fi-1)/(N-1));
+  svg+='<text x="'+a28[0].toFixed(1)+'" y="'+(a28[1]+34).toFixed(1)+'" text-anchor="middle" style="font-size:11px;fill:var(--pri)">'+tk+'</text><text x="40" y="238" style="'+S+'">Ramp R1 '+r1p+'% · CH 0+990</text><text x="1060" y="238" text-anchor="end" style="'+S+'">Ramp R2 '+r2p+'% · CH 2+780</text></svg>';
+  h+='<div class="card"><h3>Plan view</h3><div class="scroll">'+svg+'</div><div class="mut">Green line along the deck = superstructure completed. Dashed crossings = underpasses (grey until included in the scope).</div></div>';
+  var x0=80,x1=1020,dx=(x1-x0)/(N-1),G0=170,Dk=97,sv='<svg viewBox="0 0 1100 240" width="1100" height="240" role="img" aria-label="Elevation view"><defs><linearGradient id="amg1" x1="0" x2="1" y1="0" y2="0"><stop offset="'+r1p+'%" style="stop-color:'+col(r1p)+'"/><stop offset="'+r1p+'%" style="stop-color:var(--line)"/></linearGradient><linearGradient id="amg2" x1="1" x2="0" y1="0" y2="0"><stop offset="'+r2p+'%" style="stop-color:'+col(r2p)+'"/><stop offset="'+r2p+'%" style="stop-color:var(--line)"/></linearGradient></defs>';
+  sv+='<polygon points="10,'+G0+' '+x0+','+(Dk+7)+' '+x0+','+G0+'" style="fill:url(#amg1);stroke:var(--mut);stroke-width:1"/><polygon points="1090,'+G0+' '+x1+','+(Dk+7)+' '+x1+','+G0+'" style="fill:url(#amg2);stroke:var(--mut);stroke-width:1"/><rect x="'+x0+'" y="'+Dk+'" width="'+(x1-x0)+'" height="7" style="fill:var(--line)"/>';
+  for(var i=1;i<=N;i++){var p="P"+i,x=x0+dx*(i-1),sp=gPct(p,1),fp=gPct(p,0),sg=gPct(p,2);
+   sv+='<rect x="'+(x-2.5).toFixed(1)+'" y="104" width="5" height="66" style="fill:var(--line)"/>';if(sp>0)sv+='<rect x="'+(x-2.5).toFixed(1)+'" y="'+(170-66*sp/100).toFixed(1)+'" width="5" height="'+(66*sp/100).toFixed(1)+'" style="fill:'+col(sp)+'"/>';
+   sv+='<rect x="'+(x-7).toFixed(1)+'" y="170" width="14" height="12" style="fill:var(--line)"/>';if(fp>0)sv+='<rect x="'+(x-7).toFixed(1)+'" y="'+(182-12*fp/100).toFixed(1)+'" width="14" height="'+(12*fp/100).toFixed(1)+'" style="fill:'+col(fp)+'"/>';
+   if(sg>0&&i<N)sv+='<rect x="'+x.toFixed(1)+'" y="'+Dk+'" width="'+(dx*sg/100).toFixed(1)+'" height="7" style="fill:var(--ok)"/>';if(i==1||i==N||i%5==0)sv+='<text x="'+x.toFixed(1)+'" y="88" text-anchor="middle" style="'+Mm+'">P'+i+'</text>'}
+  sv+='<line x1="0" y1="'+G0+'" x2="1100" y2="'+G0+'" style="stroke:var(--mut);stroke-width:1.5"/>';
+  var xa=x0+dx*(fi-1)-8,xb=x0+dx*(la-1)+8;sv+='<line x1="'+xa.toFixed(1)+'" y1="64" x2="'+xb.toFixed(1)+'" y2="64" style="stroke:var(--pri);stroke-width:2"/><text x="'+((xa+xb)/2).toFixed(1)+'" y="56" text-anchor="middle" style="font-size:11px;fill:var(--pri)">'+tk+'</text>';
+  [["U2","Allwyn X",0.2],["U1","Miyapur",0.8]].forEach(function(u){var xc=x0+(x1-x0)*u[2],inc=ups().indexOf(u[0])>=0,pr=inc?M.prog(u[0]):0;sv+='<rect x="'+(xc-45)+'" y="'+G0+'" width="90" height="30" rx="3" style="fill:'+(inc&&pr>0?col(pr):'none')+';fill-opacity:.35;stroke:'+(inc?col(pr):'var(--mut)')+';stroke-width:1.5;stroke-dasharray:5 3"/><text x="'+xc+'" y="'+(G0+48)+'" text-anchor="middle" style="'+Mm+'">'+u[0]+' '+u[1]+' underpass'+(inc?' '+pr+'%':' (planned)')+'</text>'});
+  sv+='<text x="'+x0+'" y="228" style="'+S+'">CH 0+990 · R1 '+r1p+'%</text><text x="'+x1+'" y="228" text-anchor="end" style="'+S+'">CH 2+780 · R2 '+r2p+'%</text></svg>';
+  h+='<div class="card"><h3>Elevation view</h3><div class="scroll">'+sv+'</div><div class="mut">Each footing and pier stem fills from the bottom as work completes. The deck fills span by span. Ramps fill along their length. Underpasses are shown below ground.</div></div>';
+  return h+stripCard(U,"Electrical utility duct, by chainage",1)}
+ return{id:"allwyn",n:"Allwyn – Miyapur",full:"Allwyn X Road – Miyapur X Road grade separators",sub:"6-lane flyover and two 3-lane underpasses",intro:"Multi-level grade separators at Miyapur and Allwyn X Roads: a 6-lane two-way flyover on 46 piers with two ramps, plus 3-lane underpasses at both junctions. GHMC.",
+  pc:function(){return over().ov},tabs:[["dash","Dashboard",dash],["prog","Progress",progress],["util","Utilities",util],["sch","Schedule",sched],["map","Schematic view",map],["doc","Documents",function(){return docsView(R.docs,"Drawings and site progress photographs. Links open in Google Drive.")}]],
+  sel:function(v){sel=v},setSub:function(v){sub=v}};
+})();
+
+/* ======================= FOX SAGAR ======================= */
+var FS=(function(){
+ var R=D.fs.raw,cfg=R.cfg,PIERS=R.piers,AW=1;
+ var ACTS=[["a1","Survey, marking &amp; barricading",2,"Pier centre and levels verified by total station"],["a2","Utility check &amp; clearance",2,"Water mains, 11 kV line and sewer cleared before boring"],["a3","Pile boring with 4 mm steel liner (1200 mm dia)",10,"Liner verticality, bore depth, founding strata, slurry"],["a4","Pile reinforcement &amp; concrete (M35)",8,"Cage length and cover, tremie concreting, cubes"],["a5","Pile integrity / load test",2,"Integrity test results, pile head chipping"],["a6","Pile cap excavation &amp; PCC",2,"Levels, dewatering, PCC thickness"],["a7","Pile cap reinforcement &amp; concrete",6,"Bar bending check, starter bars for pier, cubes"],["a8","Pier stem reinforcement",5,"Verticality of cage, laps or couplers, cover"],["a9","Pier stem shuttering &amp; concrete",7,"Plumb within tolerance, lift-wise concreting, cubes"],["a10","Pier cap or portal beam",7,"Cap or beam level, pedestal positions, cubes"],["a11","Pedestals &amp; POT-PTFE bearings",3,"Pedestal level, bearing orientation as per drawing"],["a12","Curing, de-shuttering &amp; finishing",2,"Surface finish, honeycomb repair, as-built survey"],["a14","Steel girder fabrication (E350), NDT &amp; metallising",10,"Weld and NDT records, sand blasting, metallising thickness"],["a15","Girder transport &amp; erection",8,"Crane stability, 11 kV line clearance or shutdown, bearing seating"],["a16","Cross girders, bracings &amp; shear studs",4,"Alignment, stud spacing, bolt torque or weld checks"],["a17","Deck slab shuttering &amp; reinforcement",6,"Cover, bar spacing, camber and level"],["a18","Deck slab concrete (M40) &amp; curing",6,"Pour sequence, cubes, curing record"],["a19","Crash barrier &amp; median",4,"Alignment, dowel bars, finish"],["a20","Expansion joints &amp; drainage spouts",3,"Strip seal gap as per temperature, downtake pipes"],["a21","Wearing coat (PMB-40), markings &amp; studs",3,"65 mm thickness, ride quality, markings"]];
+ var G=[["Foundation",0,7],["Substructure",7,12],["Superstructure",12,20]];
+ var RACTS=[["q1","Excavation &amp; wall foundation",15,""],["q2","RCC retaining wall lifts",35,""],["q3","Granular filling &amp; compaction",20,""],["q4","Friction slab &amp; approach slab",10,""],["q5","Crash barrier, median &amp; drainage",10,""],["q6","Pavement (PMB-40), markings &amp; finishing",10,""]];
+ var AACTS=[["b1","Survey, marking &amp; barricading",3,""],["b2","Utility clearance (trunk mains shifted)",5,""],["b3","Excavation for open foundation &amp; dewatering",10,""],["b4","PCC levelling course",4,""],["b5","Footing reinforcement",10,""],["b6","Footing concrete",12,""],["b7","Abutment wall reinforcement",10,""],["b8","Abutment wall shuttering &amp; concrete",14,""],["b9","Abutment cap, dirt wall &amp; return walls",12,""],["b10","Pedestals &amp; POT-PTFE bearings",6,""],["b11","Backfilling behind abutment",8,""],["b12","Curing, finishing &amp; as-built survey",6,""]];
+ var PORT={a7:"Pile cap reinforcement &amp; concrete (LHS &amp; RHS legs)",a8:"Portal leg reinforcement (LHS &amp; RHS)",a9:"Portal leg shuttering &amp; concrete (LHS &amp; RHS)",a10:"Portal beam reinforcement &amp; concrete",a11:"Pedestals &amp; POT-PTFE bearings on portal beam"};
+ var PA=ACTS.map(function(a){return PORT[a[0]]?[a[0],PORT[a[0]],a[2],a[3]]:a}),SA=ACTS.map(function(a){return a[0]=="a10"?[a[0],"Pier cap reinforcement &amp; concrete",a[2],a[3]]:a});
+ function ramps(){var a=[];for(var i=1;i<=cfg.ramps;i++)a.push("R"+i);return a}
+ function A(p){var c=p.charAt(0);if(c=="A")return AACTS;if(c=="R")return RACTS;return p=="P3"||p=="P4"?PA:SA}
+ function lab(p){return p=="A1"||p=="A2"?p+" · abutment (open foundation)":p=="P3"||p=="P4"?p+" · portal pier":p=="R1"?"R1 · A1 approach":p=="R2"?"R2 · A2 approach":p}
+ var M=Model(R,A);
+ function all(){return["A1"].concat(PIERS,["A2"],ramps())}
+ function gpct(p,g){var w=0,t=0;ACTS.slice(g[1],g[2]).forEach(function(a){w+=a[2];t+=a[2]*M.pa(p,a[0]).p/100});return w?Math.round(t/w*1000)/10:0}
+ function over(){var sp=0,sr=0,sa=0;["A1","A2"].forEach(function(p){sa+=M.prog(p)});PIERS.forEach(function(p){sp+=M.prog(p)});ramps().forEach(function(p){sr+=M.prog(p)});var un=cfg.piers+AW*2+cfg.rw*cfg.ramps;return{ov:r1((sp+AW*sa+cfg.rw*sr)/un),un:un}}
+ var EC=[["pe","New poles erected (9.1 m &amp; 11 m)","nos",13],["cs","11 kV conductor stringing","m"],["ug","11 kV UG cable (3×185 sq mm)","m",50],["lt","LT line stringing &amp; service reconnection","m"],["ab","AB switch &amp; HG fuse sets shifted","nos",1],["dp","Old poles dismantled","nos",15],["tk","Inspected &amp; taken over by TGSPDCL","nos",1]];
+ var WC=[["pp","Procurement of pipes","m"],["tr","Trenching","m"],["pl","Pipe laying","m"],["jt","Jointing &amp; testing","m"],["ti","Tie-in &amp; commissioning","m"],["dc","Old line decommissioning","m"]];
+ var SC=[["tr","Trenching","m"],["pl","Pipe laying","m"],["mh","Manholes","nos"],["hc","House connections","nos"],["ti","Tie-in &amp; commissioning","m"]];
+ var U=Util([
+  {id:"e11",g:"e",name:"11 kV & LT line shifting to edge of ROW",reaches:[""],comps:EC,len:520,note:"TGSPDCL estimate sanctioned 13-03-2025: 13 poles, 11 kV feeder. Supervision charges paid. Line clearance requested 02-11-2026 for tree translocation."},
+  {id:"w1200",g:"w",name:"1200 mm dia water trunk main",reaches:[""],comps:WC,len:247,note:"Shifting in ramp portions. Alignment inspected with HMWSSB on 10-11-2026; approval requested."},
+  {id:"w800",g:"w",name:"800 mm dia water trunk main",reaches:[""],comps:WC,len:246,note:"Shifting in ramp portions. Alignment inspected with HMWSSB on 10-11-2026; approval requested."},
+  {id:"w300",g:"w",name:"300 mm dia DI water line",reaches:[""],comps:WC,len:0,note:"104.5 m shifted (reported to HMWSSB 19-11-2026). Balance length in progress."},
+  {id:"s600",g:"w",name:"600 mm dia RCC sewer line",reaches:[""],comps:SC,len:0,note:"Shifting in progress. House service connections requested from HMWSSB 19-11-2026."}],{},R);
+ var sel="P1";
+ function dash(){
+  var o=over(),done=0,ip=0,hold=0,h='';
+  all().forEach(function(p){A(p).forEach(function(a){var s=M.status(p,a[0]);if(s=="Done")done++;else if(s=="In progress")ip++;else if(s=="Hold")hold++})});
+  h+='<div class="flash"><span class="eyebrow">Completion (1st EOT recommended)</span><b class="num">24-02-2027</b><span class="mut">Original 23-08-2026</span></div>';
+  h+='<div class="card"><h3>Key figures</h3><div class="kpis"><div class="kpi"><b class="num">56.00</b><span>AS, Rs Cr (incl. LA 10.00)</span></div><div class="kpi"><b class="num">31.89</b><span>Revised contract value, Rs Cr</span></div><div class="kpi"><b class="num">6 / 35</b><span>Properties handed over (02-09-2026)</span></div></div><div class="mut" style="margin-top:8px">Agreement 25-08-2025 · Length 340.3 m (195 m viaduct + 145.3 m approaches), 7 spans including a 46 m span over the nala.</div></div>';
+  h+='<div class="card herocard"><div class="hero">'+ring(o.ov,1)+'<div class="facts"><div><b class="num">'+PIERS.length+' / '+cfg.piers+'</b><span>Piers under work</span></div><div><b class="num ok">'+done+'</b><span>Activities done</span></div><div><b class="num">'+ip+'</b><span>In progress</span></div><div><b class="num'+(hold?' bad':'')+'">'+hold+'</b><span>On hold</span></div></div></div>';
+  h+='<div style="margin-top:14px"><div class="eyebrow">By stage, against all '+cfg.piers+' piers · weighted by '+o.un+' units</div>'+gm(G.map(function(g,i){var w=0,s=0;ACTS.slice(g[1],g[2]).forEach(function(a){w+=a[2];PIERS.forEach(function(p){s+=a[2]*M.pa(p,a[0]).p/100})});var st=PIERS.filter(function(p){return gpct(p,g)>0}).length,cm=PIERS.filter(function(p){return gpct(p,g)>=100}).length;return[g[0],["f","s","u"][i],r1(s/cfg.piers/w*100),st+" started, "+cm+" complete"]}))+'</div></div>';
+  var at=[];all().forEach(function(p){var tg=R.targets[p];if(tg&&M.prog(p)<100&&tg<today())at.push('<b>'+esc(lab(p))+'</b> is past its target of '+fd(tg)+'.');A(p).forEach(function(a){if(M.pa(p,a[0]).h)at.push('<b>'+esc(lab(p))+'</b> on hold: '+a[1])})});
+  U.UTL.forEach(function(u){if(U.meta(u.id).block)at.push('<b>'+esc(u.name)+'</b> is holding up structure work.')});
+  h+='<div class="card"><h3>Needs attention ('+at.length+')</h3>'+(at.length?at.map(function(x){return '<div class="att"><span class="dot"></span><div>'+x+'</div></div>'}).join(""):'<div class="att"><span class="dot g"></span><div>Nothing flagged. No holds, missed targets or utility hold-ups.</div></div>')+'</div>';
+  h+='<div class="card"><h3>Pier board</h3><div class="tiles">'+all().map(function(p){var s=M.stage(p),pr=M.prog(p),isP=p.charAt(0)=="P",tg=R.targets[p];
+   return '<div class="tile"><div class="row"><b>'+esc(lab(p).split(" · ")[0])+'</b><span class="num">'+pr+'%</span></div>'+(isP?'<div class="seg">'+G.map(function(g){return '<span title="'+g[0]+'"><i style="width:'+gpct(p,g)+'%"></i></span>'}).join("")+'</div>':bar(pr))+'<div class="st">'+(pr==0?'Not started':s?esc(strip(s[1])):'<span class="ok">Complete</span>')+(tg?'<br>Target '+fd(tg):'')+'</div></div>'}).join("")+'</div>'+LEG+'</div>';
+  h+=utilCards(U);
+  h+='<div class="card"><h3>Activity matrix</h3>'+matrix(M,PIERS,SA,function(p){return p})+'</div>';
+  h+='<div class="card"><h3>Project scope &amp; weighting</h3><div class="mut">Each pier and each abutment (A1, A2) counts as 1 unit and each approach as '+cfg.rw+' (total '+o.un+' units). '+PIERS.length+' of '+cfg.piers+' piers are tracked. Starting status of foundations follows the CMC progress report of 06-11-2026.</div></div>';
+  return h}
+ function progress(){
+  if(all().indexOf(sel)<0)sel="P1";
+  var h='<div class="chips">'+all().map(function(p){return '<button type="button" data-sel="fs:'+p+'" class="'+(p==sel?"on":"")+'">'+p+'<small>'+M.prog(p)+'%</small></button>'}).join("")+'</div>';
+  h+=unitCard(M,sel,A,sel.charAt(0)=="P"?G:null,lab(sel),R.targets);
+  return h+seqCard(ACTS,G,'Pile foundation and steel composite superstructure. Portal piers P3 and P4 have two legs and a portal beam; the other piers have a single stem and pier cap.')}
+ function util(){
+  var W=U.UTL.filter(function(u){return u.g=="w"});
+  var h='<div class="ugrid"><div class="ub">Electrical<small>11 kV &amp; LT line, 13 poles</small><b class="num">'+U.uPct(U.UTL[0])+'%</b></div><div class="ub">Water &amp; sewer<small>1200, 800, 300 mm and 600 mm sewer</small><b class="num">'+U.grp(W)+'%</b></div></div>';
+  U.UTL.forEach(function(u){h+=utilDetail(U,u)});return h}
+ function gPct(p,gi){var g=G[gi],w=0,s=0;ACTS.slice(g[1],g[2]).forEach(function(a){w+=a[2];s+=a[2]*M.pa(p,a[0]).p/100});return s/w*100}
+ function map(){
+  var N=PIERS.length,st={started:0,fdn:0,stem:0,sf:0},h='',S='font-size:11px;fill:var(--tx)',Mm='font-size:10px;fill:var(--mut)';
+  PIERS.forEach(function(p){if(M.prog(p)>0)st.started++;if(gPct(p,0)>=99.95)st.fdn++;if(gPct(p,1)>=99.95)st.stem++;st.sf+=gPct(p,2)/100});
+  h+='<div class="card"><h3>Completed vs total work</h3><div class="mut">Schematic, not to scale. Piers P1 to P'+N+' run from the A1 (NH-44) side to A2. P3 and P4 are portal piers on either side of the nala. Scroll sideways to see the full length.</div><div class="kpis" style="margin-top:10px"><div class="kpi"><b class="num">'+st.started+'/'+N+'</b><span>Piers started</span></div><div class="kpi"><b class="num">'+st.fdn+'/'+N+'</b><span>Foundations done</span></div><div class="kpi"><b class="num">'+st.stem+'/'+N+'</b><span>Substructure done</span></div></div>'+SLEG+'</div>';
+  function B(t){var a=(1-t)*(1-t),b=2*(1-t)*t,c=t*t;return[a*40+b*550+c*1060,a*200+b*60+c*170]}
+  function poly(t0,t1){var o=[];for(var i=0;i<=24;i++){var q=B(t0+(t1-t0)*i/24);o.push(q[0].toFixed(1)+","+q[1].toFixed(1))}return o.join(" ")}
+  function line(t0,t1,c,w){return '<polyline points="'+poly(t0,t1)+'" style="fill:none;stroke:'+c+';stroke-width:'+w+';stroke-linecap:round;stroke-linejoin:round"/>'}
+  var T0=0.07,T1=0.93,r1p=M.prog("R1"),r2p=M.prog("R2"),svg='<svg viewBox="0 0 1100 260" width="1100" height="260" role="img" aria-label="Plan view">'+line(0,1,'var(--line)',11);
+  if(r1p>0)svg+=line(0,T0*r1p/100,col(r1p),11);if(r2p>0)svg+=line(1,1-(1-T1)*r2p/100,col(r2p),11);var fr=st.sf/N;if(fr>0)svg+=line(T0,T0+(T1-T0)*fr,'var(--ok)',11);
+  var qn=B(T0+(T1-T0)*2.5/(N-1));svg+='<line x1="'+qn[0]+'" y1="'+(qn[1]-40)+'" x2="'+qn[0]+'" y2="'+(qn[1]+40)+'" style="stroke:var(--c3);stroke-width:14;stroke-opacity:.35"/><text x="'+qn[0]+'" y="'+(qn[1]+58)+'" text-anchor="middle" style="'+Mm+'">Fox Sagar surplus nala (46 m span)</text>';
+  PIERS.forEach(function(p,j){var i=j+1,q=B(T0+(T1-T0)*j/(N-1)),pr=M.prog(p);svg+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="9" style="fill:none;stroke:var(--pri);stroke-width:2"/><circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5" style="fill:'+(pr>0?col(pr):'var(--card)')+';stroke:var(--mut);stroke-width:1.2"/><text x="'+q[0].toFixed(1)+'" y="'+(q[1]-14).toFixed(1)+'" text-anchor="middle" style="'+Mm+'">'+p+(p=="P3"||p=="P4"?' (portal)':'')+'</text>'});
+  svg+='<text x="40" y="238" style="'+S+'">A1 approach R1 '+r1p+'% · 69.3 m</text><text x="1060" y="238" text-anchor="end" style="'+S+'">A2 approach R2 '+r2p+'% · 76.0 m</text></svg>';
+  h+='<div class="card"><h3>Plan view</h3><div class="scroll">'+svg+'</div><div class="mut">Green line along the deck = superstructure completed. Blue band = Fox Sagar surplus nala.</div></div>';
+  var x0=80,x1=1020,dx=(x1-x0)/(N-1),G0=170,Dk=97,sv='<svg viewBox="0 0 1100 240" width="1100" height="240" role="img" aria-label="Elevation view"><defs><linearGradient id="fsg1" x1="0" x2="1" y1="0" y2="0"><stop offset="'+r1p+'%" style="stop-color:'+col(r1p)+'"/><stop offset="'+r1p+'%" style="stop-color:var(--line)"/></linearGradient><linearGradient id="fsg2" x1="1" x2="0" y1="0" y2="0"><stop offset="'+r2p+'%" style="stop-color:'+col(r2p)+'"/><stop offset="'+r2p+'%" style="stop-color:var(--line)"/></linearGradient></defs>';
+  sv+='<polygon points="10,'+G0+' '+x0+','+(Dk+7)+' '+x0+','+G0+'" style="fill:url(#fsg1);stroke:var(--mut);stroke-width:1"/><polygon points="1090,'+G0+' '+x1+','+(Dk+7)+' '+x1+','+G0+'" style="fill:url(#fsg2);stroke:var(--mut);stroke-width:1"/><rect x="'+x0+'" y="'+Dk+'" width="'+(x1-x0)+'" height="7" style="fill:var(--line)"/>';
+  PIERS.forEach(function(p,j){var x=x0+dx*j,sp=gPct(p,1),fp=gPct(p,0),sg=gPct(p,2);
+   sv+='<rect x="'+(x-2.5).toFixed(1)+'" y="104" width="5" height="66" style="fill:var(--line)"/>';if(sp>0)sv+='<rect x="'+(x-2.5).toFixed(1)+'" y="'+(170-66*sp/100).toFixed(1)+'" width="5" height="'+(66*sp/100).toFixed(1)+'" style="fill:'+col(sp)+'"/>';
+   sv+='<rect x="'+(x-7).toFixed(1)+'" y="170" width="14" height="12" style="fill:var(--line)"/>';if(fp>0)sv+='<rect x="'+(x-7).toFixed(1)+'" y="'+(182-12*fp/100).toFixed(1)+'" width="14" height="'+(12*fp/100).toFixed(1)+'" style="fill:'+col(fp)+'"/>';
+   if(sg>0&&j<N-1)sv+='<rect x="'+x.toFixed(1)+'" y="'+Dk+'" width="'+(dx*sg/100).toFixed(1)+'" height="7" style="fill:var(--ok)"/>';sv+='<text x="'+x.toFixed(1)+'" y="88" text-anchor="middle" style="'+Mm+'">'+p+(p=="P3"||p=="P4"?' portal':'')+'</text>'});
+  sv+='<line x1="0" y1="'+G0+'" x2="1100" y2="'+G0+'" style="stroke:var(--mut);stroke-width:1.5"/>';
+  var xn=x0+dx*2.5;sv+='<path d="M'+(x0+dx*2+12)+','+G0+' Q'+xn+','+(G0+40)+' '+(x0+dx*3-12)+','+G0+'" style="fill:var(--c3);fill-opacity:.25;stroke:var(--c3);stroke-width:1"/><text x="'+xn+'" y="'+(G0+52)+'" text-anchor="middle" style="'+Mm+'">Nala · 46 m span</text>';
+  sv+='<text x="'+x0+'" y="228" style="'+S+'">A1 side · R1 '+r1p+'%</text><text x="'+x1+'" y="228" text-anchor="end" style="'+S+'">A2 side · R2 '+r2p+'%</text></svg>';
+  h+='<div class="card"><h3>Elevation view</h3><div class="scroll">'+sv+'</div><div class="mut">Each footing and pier stem fills from the bottom as work completes. The deck fills span by span. Approaches (RCC retaining walls) fill along their length.</div></div>';
+  return h}
+ return{id:"foxsagar",n:"Fox Sagar bridge",full:"Fox Sagar steel bridge",sub:"340 m steel composite bridge, 7 spans",intro:"4-lane composite steel girder bridge across the Fox Sagar surplus nala, Pipeline Road, Subhashnagar. 340.3 m (195 m viaduct and 145.3 m approaches) in 7 spans, including a 46 m span over the nala. CMC.",
+  pc:function(){return over().ov},tabs:[["dash","Dashboard",dash],["prog","Progress",progress],["util","Utilities",util],["map","Schematic view",map],["doc","Documents",function(){return docsView(R.docs)}]],sel:function(v){sel=v}};
+})();
+
+/* ======================= KUKATPALLY Y JN / IDL ======================= */
+var KY=(function(){
+ var R=D.kyraw,cfg={ew:num(R.cfg.ew),rw:num(R.cfg.rw)},acts=R.acts;
+ var STR={idl:{name:"IDL Lake Jn",fly:"IDL Lake Jn flyover",dir:"towards Miyapur (RHS)",len:"500 m",units:["IA1","IP1","IP2","IP3","IP4","IP5","IP6","IP7","IA2"],ramps:["IR1","IR2"]},
+  yjn:{name:"Kukatpally 'Y' Jn",fly:"Kukatpally 'Y' Jn flyover",dir:"towards Ameerpet (LHS)",len:"410 m",units:["YA1","YP1","YP2","YP3","YP4","YP5","YP6","YA2"],ramps:["YR1","YR2"]}};
+ function sOf(u){return u.charAt(0)=="I"?"idl":"yjn"}
+ function lab(u){if(u.charAt(1)=="R")return "Approach "+(u.charAt(2)=="1"?"A1":"A2");return(u.charAt(0)=="Y"?"K":"")+u.slice(1)}
+ function isLast(u){var L=STR[sOf(u)].units;return L[L.length-1]==u}
+ var ACTS=[["a1","Survey, marking &amp; barricading",2,"Centre line and levels checked by total station"],["a2","Utility check &amp; clearance",2,"Underground utilities cleared before excavation"],["a3","Excavation (shoring / dewatering)",8,"Depth, side slopes or shoring, dewatering"],["a4","Founding strata verification",2,"Strata and SBC checked against design"],["a5","PCC",2,"Level, thickness, cube tests"],["a6","Footing reinforcement",6,"Bar bending, cover blocks, starter bars"],["a7","Footing shuttering &amp; concrete",8,"Dimensions, level, cubes, vibration"],["a8","Curing &amp; backfill",2,"Curing period, compaction in layers"],["a9","Pier stem reinforcement",6,"Verticality of cage, laps, cover"],["a10","Pier stem shuttering &amp; concrete",8,"Plumb, lift-wise concreting, cubes"],["a11","Pier cap reinforcement &amp; concrete",8,"Staging, cap levels, cubes"],["a12","Pedestals &amp; bearings",3,"Pedestal level, bearing orientation"],["a13","Curing, de-shuttering &amp; finishing",3,"Surface finish, as-built survey"],["a14","Girder casting / steel fabrication",8,"PSC stressing records or weld and NDT checks"],["a15","Girder erection",8,"Traffic block, crane stability, bearing seating"],["a16","Diaphragms &amp; cross girders",3,"Alignment, connector or bolt checks"],["a17","Deck slab shuttering &amp; reinforcement",6,"Cover, spacing, camber"],["a18","Deck slab concrete &amp; curing",6,"Pour sequence, cubes, curing record"],["a19","Crash barrier &amp; railing",4,"Alignment, finish"],["a20","Expansion joints &amp; drainage spouts",2,"Joint gap, level matching"],["a21","Wearing coat &amp; finishing",3,"Thickness, ride quality, markings"]];
+ var G=[["Foundation",0,8],["Substructure",8,13],["Superstructure",13,21]];
+ var RACTS=[["q1","Excavation &amp; foundation",20,""],["q2","RE wall panels &amp; filling",50,""],["q3","Approach slab",10,""],["q4","Crash barrier &amp; drainage",10,""],["q5","Pavement &amp; finishing",10,""]];
+ function A(u){return u.charAt(1)=="R"?RACTS:isLast(u)?ACTS.slice(0,13):ACTS}
+ function allUnits(s){return STR[s].units.concat(STR[s].ramps)}
+ function pa(u,a){var x=R.prog[u+"_"+a]||{};return{p:num(x.p),h:!!x.h}}
+ var M={pa:pa,prog:function(u){var t=0,w=0;A(u).forEach(function(a){w+=a[2];t+=a[2]*pa(u,a[0]).p/100});return w?Math.round(t/w*1000)/10:0},stage:function(u){var L=A(u);for(var i=0;i<L.length;i++)if(pa(u,L[i][0]).p<100)return L[i];return null}};
+ function gpct(u,g){if(isLast(u)&&g[1]>=13)return null;var w=0,t=0;ACTS.slice(g[1],g[2]).forEach(function(a){w+=a[2];t+=a[2]*pa(u,a[0]).p/100});return w?Math.round(t/w*1000)/10:0}
+ function pctOf(a){if(a.st=="Completed")return 100;if(num(a.total)>0)return Math.max(0,Math.min(100,Math.round(num(a.done)/num(a.total)*100)));return Math.max(0,Math.min(100,Math.round(num(a.pct))))}
+ function late(a){return a.st!="Completed"&&a.pf&&a.pf<today()}
+ function items(s){return acts.filter(function(a){return a.s==s&&a.k!="g"})}
+ function groups(s){return acts.filter(function(a){return a.s==s&&a.k=="g"}).sort(function(x,y){return num(x.ord)-num(y.ord)})}
+ function enPct(s){var it=items(s);if(!it.length)return 0;var t=0;it.forEach(function(a){t+=pctOf(a)});return r1(t/it.length)}
+ function kids(g){return acts.filter(function(a){return a.s==g.s&&a.k!="g"&&a.g==g.g}).sort(function(x,y){return num(x.ord)-num(y.ord)})}
+ function gPct(g){var k=kids(g);if(!k.length)return 0;var t=0;k.forEach(function(a){t+=pctOf(a)});return Math.round(t/k.length)}
+ function fdnDate(s){var m=items(s).filter(function(a){return a.k=="m"&&/foundation/i.test(a.name||"")})[0];return m?m.pf:""}
+ function flyPct(s){var us=STR[s].units,rs=STR[s].ramps,t=0,n=us.length+cfg.rw*rs.length;us.forEach(function(u){t+=M.prog(u)});rs.forEach(function(u){t+=cfg.rw*M.prog(u)});return n?r1(t/n):0}
+ function overall(s){var e=cfg.ew/100;return r1(e*enPct(s)+(1-e)*flyPct(s))}
+ var COMPS=[["ex","Excavation","m"],["pcc","PCC","m"],["rs","Raft steel","m"],["rc","Raft concrete","m"],["ws","Wall steel","m"],["wc","Wall concrete","m"],["ss","Slab steel","m"],["sc","Slab concrete","m"],["rk","Installation of racks","m"],["cl","Cable laying","m"],["cm","Commissioning &amp; changeover","m"],["dt","Dismantling of old poles / towers","nos"]];
+ var WC=[["pp","Procurement of pipes","m"],["tr","Trenching","m"],["pl","Pipe laying","m"],["jt","Jointing &amp; testing","m"],["ti","Tie-in &amp; commissioning","m"],["dc","Old line decommissioning","m"]];
+ var U=Util([{id:"duct",name:"Electrical utility duct (TGSPDCL lines)",reaches:["r1","r2"],comps:COMPS},{id:"diw",name:"DI water supply line (HMWSSB)",sub:"Balanagar Metro to Ashoka One Mall",reaches:[""],comps:WC},{id:"sew",name:"450 mm dia RCC sewer trunk main (HMWSSB)",sub:"Ashoka One Mall to Moosapet Metro",reaches:[""],comps:WC}],
+  {duct_r1:{name:"Constructed length",start:0,end:250},duct_r2:{name:"Balance length",start:250,end:800}},R);
+ var dsel="both",ssel="idl",selU="IA1",schS="idl",sub="list";
+ function chips(cur,key,both){var L=(both?[["both","Both flyovers"]]:[]).concat([["idl","IDL Lake Jn"],["yjn","Kukatpally 'Y' Jn"]]);return '<div class="chips">'+L.map(function(x){return '<button type="button" data-sel="ky'+key+':'+x[0]+'" class="'+(cur==x[0]?"on":"")+'">'+esc(x[1])+'</button>'}).join("")+'</div>'}
+ function sel(){return dsel=="both"?["idl","yjn"]:[dsel]}
+ function dash(){
+  var ss=sel(),h=chips(dsel,"d",true),ov=0;ss.forEach(function(s){ov+=overall(s)});ov=r1(ov/ss.length);
+  var us=[];ss.forEach(function(s){us=us.concat(STR[s].units)});var fst=us.filter(function(u){return M.prog(u)>0}).length;
+  var en=0;ss.forEach(function(s){en+=enPct(s)});en=r1(en/ss.length);
+  var done=0,ip=0,od=0;ss.forEach(function(s){items(s).forEach(function(a){if(a.st=="Completed")done++;else if(a.st=="In progress")ip++;if(late(a))od++})});
+  h+='<div class="flash"><span class="eyebrow">Foundations commence</span>'+ss.map(function(s){return '<span><span class="mut">'+esc(STR[s].name)+'</span> <b class="num">'+fd(fdnDate(s))+'</b></span>'}).join("")+'</div>';
+  h+='<div class="card herocard"><div class="hero">'+ring(ov,1)+'<div class="facts"><div><b class="num">'+en+'%</b><span>Enabling works</span></div><div><b class="num">'+fst+' / '+us.length+'</b><span>Foundations started</span></div><div><b class="num ok">'+done+'</b><span>Enabling activities done</span></div><div><b class="num'+(od?' bad':'')+'">'+od+'</b><span>Past planned finish</span></div></div></div>';
+  var rows=[["Enabling works","e",en,ip+" in progress, "+done+" done"]];
+  G.forEach(function(g,i){var w=0,s=0,st=0,cm=0;us.forEach(function(u){var p=gpct(u,g);if(p===null)return;w++;s+=p;if(p>0)st++;if(p>=100)cm++});rows.push([g[0],["f","s","u"][i],w?r1(s/w):0,st+" started, "+cm+" complete"])});
+  h+='<div style="margin-top:14px"><div class="eyebrow">'+(dsel=="both"?"Both flyovers":esc(STR[dsel].fly))+' · enabling works weighted '+cfg.ew+'%, flyover '+(100-cfg.ew)+'%</div>'+gm(rows)+'</div></div>';
+  var at=[];ss.forEach(function(s){items(s).forEach(function(a){if(late(a))at.push('<b>'+esc(STR[s].name)+' '+esc(a.no||"")+'</b> '+esc(a.name)+' is past its planned finish of '+fd(a.pf)+' ('+esc(a.st||"Not started")+').')});allUnits(s).forEach(function(u){A(u).forEach(function(a){if(pa(u,a[0]).h)at.push('<b>'+esc(lab(u))+'</b> on hold: '+a[1])})})});
+  U.UTL.forEach(function(u){if(U.meta(u.id).block)at.push('<b>'+esc(u.name)+'</b> is holding up work.')});
+  h+='<div class="card"><h3>Needs attention ('+at.length+')</h3><div style="max-height:300px;overflow-y:auto">'+(at.length?at.map(function(x){return '<div class="att"><span class="dot"></span><div>'+x+'</div></div>'}).join(""):'<div class="att"><span class="dot g"></span><div>Nothing flagged.</div></div>')+'</div></div>';
+  ss.forEach(function(s){h+='<div class="card"><div class="row"><h3 style="margin:0">Enabling works · '+esc(STR[s].name)+'</h3><b class="num">'+enPct(s)+'%</b></div><div class="mut" style="margin:4px 0 6px">Utility shifting, demolition, drains and service roads that must finish before foundations start.</div>'+
+   groups(s).map(function(g){var p=gPct(g),k=kids(g),pf="";k.forEach(function(a){if(a.pf&&a.pf>pf)pf=a.pf});var lt=k.filter(late).length;return '<div class="gm" style="grid-template-columns:minmax(0,1fr) 90px 46px"><span>'+esc(g.g)+'. '+esc(g.name)+'<small>to '+fd(pf)+(g.tgt?' · target '+fd(g.tgt):'')+(lt?' · <span class="bad">'+lt+' overdue</span>':'')+'</small></span>'+bar(p)+'<b class="num">'+p+'%</b></div>'}).join("")+'</div>'});
+  ss.forEach(function(s){h+='<div class="card"><h3>Pier board · '+esc(STR[s].fly)+'</h3><div class="tiles">'+allUnits(s).map(function(u){var st=M.stage(u),pr=M.prog(u),tg=R.targets[u],isR=u.charAt(1)=="R";
+   return '<div class="tile"><div class="row"><b>'+esc(lab(u))+'</b><span class="num">'+pr+'%</span></div>'+(isR?bar(pr):'<div class="seg">'+G.map(function(g){var p=gpct(u,g);return '<span title="'+g[0]+'"><i style="width:'+(p===null?0:p)+'%"></i></span>'}).join("")+'</div>')+'<div class="st">'+(pr==0?'Not started':st?esc(strip(st[1])):'<span class="ok">Complete</span>')+(tg?'<br>Target '+fd(tg):'')+'</div></div>'}).join("")+'</div>'+LEG+'</div>'});
+  h+=utilCards(U);
+  ss.forEach(function(s){h+='<div class="card"><h3>Activity matrix · '+esc(STR[s].name)+'</h3>'+matrix(M,STR[s].units,ACTS,lab,function(u,i){return isLast(u)&&i>=13})+'</div>'});
+  h+='<div class="card"><h3>Project scope &amp; weighting</h3><div class="mut">IDL Lake Jn flyover: 500 m, 9 supports (A1, P1 to P7, A2), 8 spans, towards Miyapur. Kukatpally \'Y\' Jn flyover: 410 m, 8 supports (KA1, KP1 to KP6, KA2), 7 spans, towards Ameerpet. Width 12.5 m. Overall progress weights enabling works at '+cfg.ew+'% and the flyover at '+(100-cfg.ew)+'%. Within the flyover each support counts as 1 unit and each approach as '+cfg.rw+'.</div></div>';
+  return h}
+ var PILL={"Not started":"","In progress":"ip","Completed":"ok"};
+ function enab(){
+  var s=ssel,h=chips(ssel,"s",false);
+  h+='<div class="card"><div class="row"><h3 style="margin:0">Enabling works · '+esc(STR[s].name)+'</h3><b class="num">'+enPct(s)+'%</b></div><div style="margin:8px 0">'+bar(enPct(s))+'</div><div class="mut">Open a work package to see its activities, planned dates and status. Milestones are in italics.</div>';
+  groups(s).forEach(function(g,i){var k=kids(g),p=gPct(g),pf="",ps="";k.forEach(function(a){if(a.pf&&a.pf>pf)pf=a.pf;if(a.ps&&(!ps||a.ps<ps))ps=a.ps});var lt=k.filter(late).length,dn=k.filter(function(a){return a.st=="Completed"}).length;
+   h+='<details class="grp"'+(i==0?' open':'')+'><summary><span class="k">'+esc(g.g)+'</span><span class="t">'+esc(g.name)+'<small>'+fd(ps)+' to '+fd(pf)+(g.tgt?' · target '+fd(g.tgt):'')+' · '+dn+' of '+k.length+' done'+(lt?' · <span class="bad">'+lt+' overdue</span>':'')+'</small></span><b class="num">'+p+'%</b>'+bar(p)+'</summary><ul class="al">'+
+    k.map(function(a){var st=PILL[a.st]!=null?a.st:"Not started",lt=late(a),pc=pctOf(a);return '<li><span class="n num">'+esc(a.no||"")+'</span><span class="'+(a.k=="m"?"ms":"")+'">'+esc(a.name)+'<small'+(lt?' class="bad"':'')+'>'+(a.k=="m"?fd(a.pf):fd(a.ps)+' to '+fd(a.pf))+(lt?' · overdue':'')+(num(a.total)>0?' · '+num(a.done)+' of '+num(a.total)+' '+esc(a.unit||""):'')+(a.af?' · finished '+fd(a.af):a.as?' · started '+fd(a.as):'')+'</small></span><span class="tag '+PILL[st]+'">'+st+(st=="In progress"&&pc?' '+pc+'%':'')+'</span></li>'}).join("")+'</ul></details>'});
+  return h+'</div>'}
+ function progress(){
+  var s=sOf(selU),h=chips(s,"u",false);
+  h+='<div class="chips">'+allUnits(s).map(function(u){return '<button type="button" data-sel="kyp:'+u+'" class="'+(u==selU?"on":"")+'">'+esc(lab(u))+'<small>'+M.prog(u)+'%</small></button>'}).join("")+'</div>';
+  h+=unitCard(M,selU,A,selU.charAt(1)=="R"?null:G,STR[s].fly+' · '+lab(selU),R.targets);
+  return h+seqCard(ACTS,G,'Sequence for an RCC pier on open foundation and the span it supports. The last support of each flyover (abutment A2) has no span ahead of it, so it stops at substructure.')}
+ function util(){
+  var W=U.UTL.slice(1);
+  var h='<div class="ugrid"><div class="ub">Electrical<small>Utility duct, 800 m</small><b class="num">'+U.uPct(U.UTL[0])+'%</b></div><div class="ub">Water &amp; sewer<small>HMWSSB, DI water and 450 mm sewer</small><b class="num">'+U.grp(W)+'%</b></div></div>';
+  U.UTL.forEach(function(u){h+=utilDetail(U,u)});return h+stripCard(U,"Electrical utility duct, by length",0)}
+ /* schedule */
+ var SCHD={"idl":[["A1","Box culvert – top slab concreting","2026-11-22","2026-11-22",1,"A",[],32,"2026-11-22"],["A2","Box culvert – curing, de-propping, backfill & road restoration","2026-11-24","2026-12-01",8,"A",[["A1","FS",0]],31,""],["A3","Box culvert – wing walls, head walls & aprons","2026-11-24","2026-12-01",8,"A",[["A1","FS",0]],31,""],["B1","Retaining wall at IDL Jn (footing, stem, backfill)","2026-11-27","2026-12-13",17,"B",[],19,"2026-11-27"],["C1","Approval of OH lines in lieu of UG cables (TGSPDCL)","2026-11-24","2026-11-25",2,"C",[],15,""],["C2","Erection of poles / OH lines","2026-11-26","2026-12-05",10,"C",[["C1","FS",0]],15,""],["C3","Cable laying in utility duct – first 250 m","2026-11-24","2026-12-03",10,"C",[],17,""],["C4","Utility duct – balance 550 m (duct, racks, cables)","2026-11-24","2026-12-13",20,"C",[],7,""],["C5","Line clearance, changeover & dismantling of old lines","2026-12-14","2026-12-18",5,"C",[["C2","FS",0],["C3","FS",0],["C4","FS",0]],7,""],["D1","SWD at Govt Degree College (excavation to outfall)","2026-11-23","2026-12-04",12,"D",[],0,"2026-11-23"],["D2","SWD pipeline in balance stretches & manholes","2026-12-05","2026-12-15",11,"D",[["D1","FS",0]],10,""],["D3","Reconstruction of Govt Degree College compound wall","2026-12-05","2026-12-25",21,"D",[["D1","FS",0]],0,""],["E1","HMWSSB – deposit of estimate & work order","2026-11-24","2026-11-30",7,"E",[],9,""],["E2","Laying of DI water supply line (750 m)","2026-12-01","2026-12-13",13,"E",[["E1","FS",0]],9,""],["E3","Laying of 450 mm sewer line (1,100 m)","2026-12-01","2026-12-12",12,"E",[["E1","FS",0]],10,""],["E4","Hydro-test, interconnections, disconnection of old lines","2026-12-14","2026-12-16",3,"E",[["E2","FS",0],["E3","FS",0]],9,""],["F1","Service road – IDL Jn stretch (behind retaining wall)","2026-12-14","2026-12-23",10,"F",[["A2","FS",0],["A3","FS",0],["B1","FS",0]],19,""],["F2","Service road – balance stretch incl. college frontage","2026-12-26","2027-01-11",17,"F",[["C5","FS",0],["D2","FS",0],["D3","FS",0],["E4","FS",0]],0,""],["G1","Road width check, diversion plan approval, barricading & diversion","2027-01-12","2027-01-15",4,"G",[["F1","FS",0],["F2","FS",0]],0,""],["H1","Foundations A1, P1–P7, A2 (9 nos)","2027-01-16","2027-04-06",81,"H",[["G1","FS",0]],0,""],["H2","Piers (9 nos)","2027-01-25","2027-04-13",79,"H",[["H1","SS",9]],0,""],["H3","Pier caps (9 nos)","2027-02-01","2027-04-20",79,"H",[["H2","SS",7]],0,""],["H4","PSC girder casting & steel girder fabrication (8 spans)","2027-01-30","2027-05-21",112,"H",[["H1","SS",14]],0,""],["H5","Fixing of bearings","2027-02-17","2027-05-21",94,"H",[["H3","SS",16]],0,""],["H6","Erection of girders (8 spans)","2027-02-27","2027-05-23",86,"H",[["H4","SS",28],["H5","SS",10],["H4","FF",2]],0,""],["H7","Diaphragms","2027-03-01","2027-05-30",91,"H",[["H6","SS",2],["H6","FF",7]],0,""],["H8","Deck slabs (8 spans)","2027-03-08","2027-06-09",94,"H",[["H7","SS",7],["H7","FF",10]],0,""],["H9","Approaches A1 & A2 (RE wall, filling)","2027-04-01","2027-06-04",65,"H",[["H1","SS",75]],0,""],["H10","Wearing course","2027-06-05","2027-06-09",5,"H",[["H9","FS",0]],0,""],["H11","Expansion joints","2027-06-10","2027-06-29",20,"H",[["H10","FS",0],["H8","FS",0]],0,""],["H12","Crash barriers, lighting, painting & misc. works","2027-06-30","2027-07-17",18,"H",[["H11","FS",0]],0,""],["M","IDL Lake Jn flyover open to traffic","2027-07-17","2027-07-17",0,"M",[["H12","FS",0]],0,""]],
+  "yjn":[["A1","33 kV UG line shifting – Chennai Silks to Kia","2026-11-16","2026-11-22",7,"A",[],58,"2026-11-16"],["A2","SWD / SWD pipeline – Chennai Silks to Kia","2026-11-16","2026-11-22",7,"A",[],58,"2026-11-16"],["A3","Service road A – earthwork, subgrade & GSB","2026-11-16","2026-11-22",7,"A",[],58,"2026-11-16"],["A4","Service road A – WMM, bituminous layers, kerbs & markings","2026-11-24","2026-12-01",8,"A",[["A1","FS",0],["A2","FS",0],["A3","FS",0]],57,""],["B1","Property B – demolition & debris removal","2026-11-16","2026-11-22",7,"B",[],39,"2026-11-16"],["B2","Property B – shifting of electrical lines","2026-11-24","2026-11-30",7,"B",[["B1","FS",0]],38,""],["B3","Property B – construction of SWD","2026-12-01","2026-12-10",10,"B",[["B2","FS",0]],38,""],["B4","Service road B (subgrade to markings)","2026-12-11","2026-12-20",10,"B",[["B3","FS",0]],38,""],["C1","Property C – vacation of property","2026-11-24","2026-12-24",31,"C",[],0,"2026-11-24"],["C2","Property C – demolition & debris removal","2026-12-25","2026-12-31",7,"C",[["C1","FS",0]],0,""],["C3","Property C – shifting of electrical lines","2027-01-01","2027-01-07",7,"C",[["C2","FS",0]],0,""],["C4","Property C – construction of SWD","2027-01-08","2027-01-17",10,"C",[["C3","FS",0]],0,""],["C5","Service road C (subgrade to markings)","2027-01-18","2027-01-27",10,"C",[["C4","FS",0]],0,""],["D1","Road width check, diversion plan approval, barricading & diversion","2027-01-28","2027-02-02",6,"D",[["A4","FS",0],["B4","FS",0],["C5","FS",0]],0,""],["H1","Foundations KA1, KP1–KP6, A2 (8 nos)","2027-02-03","2027-03-31",57,"H",[["D1","FS",0]],0,""],["H2","Piers (8 nos)","2027-02-12","2027-04-07",55,"H",[["H1","SS",9]],0,""],["H3","Pier caps (8 nos)","2027-02-19","2027-04-14",55,"H",[["H2","SS",7]],0,""],["H4","Steel girder fabrication & PSC girder casting (7 spans)","2027-02-19","2027-07-08",140,"H",[["H1","SS",16]],0,""],["H5","Fixing of bearings","2027-03-01","2027-07-09",131,"H",[["H3","SS",10]],0,""],["H6","Erection of girders (7 spans)","2027-03-01","2027-07-10",132,"H",[["H4","SS",10],["H5","SS",0],["H4","FF",2]],0,""],["H7","Diaphragms","2027-03-03","2027-07-17",137,"H",[["H6","SS",2],["H6","FF",7]],48,""],["H8","Deck slabs (7 spans)","2027-03-08","2027-07-27",142,"H",[["H7","SS",5],["H7","FF",10]],48,""],["H9","Approaches A1 & A2 (RE wall, filling)","2027-07-11","2027-09-13",65,"H",[["H6","FS",0]],0,""],["H10","Wearing course","2027-09-14","2027-09-23",10,"H",[["H9","FS",0],["H8","FS",0]],0,""],["H11","Expansion joints","2027-09-24","2027-10-18",25,"H",[["H10","FS",0]],0,""],["H12","Crash barriers, lighting, painting & misc. works","2027-09-25","2027-11-23",60,"H",[["H11","SS",1]],0,""],["M","Kukatpally 'Y' Jn flyover open to traffic","2027-11-23","2027-11-23",0,"M",[["H12","FS",0]],0,""]]};
+ var SGT={idl:{A:"Box culvert at IDL Jn",B:"Retaining wall at IDL Jn",C:"Electrical line shifting",D:"Storm water drain & college compound wall",E:"DI water & sewer line shifting",F:"Service road",G:"Traffic diversion",H:"Flyover construction",M:"Opening"},yjn:{A:"Service road at Chennai Silks & Kia",B:"Affected property B",C:"Affected property C",D:"Traffic diversion",H:"Flyover construction",M:"Opening"}};
+ var SGC={A:"#2f6fed",B:"#e07a1f",C:"#8e44ad",D:"#0aa2b8",E:"#7f8c1f",F:"#d6336c",G:"#5d6e64",H:"#0f9d6b",M:"#c0392b"};
+ var AGR={s:"2025-10-31",e:"2027-10-30"},DDATE="2026-11-24",SD=R.sched||{done:{},dates:{}};
+ function skey(s,id){return s+"_"+id}
+ function eff(s,c){var o=SD.dates[skey(s,c[0])]||{};return[o.s||c[2],o.e||c[3]]}
+ function sgroups(s){var o=[],m={};SCHD[s].forEach(function(c){var g=c[5]=="M"?"H":c[5];if(!m[g]){m[g]={k:g,t:SGT[s][g],c:[]};o.push(m[g])}m[g].c.push(c)});return o}
+ function mspan(s,m){var o=SD.dates[skey(s,"G"+m.k)]||{},a=m.c.map(function(c){return eff(s,c)[0]}).sort()[0],b=m.c.map(function(c){return eff(s,c)[1]}).sort().slice(-1)[0];return[o.s||a,o.e||b]}
+ function avgG(s,gi){var w=0,t=0;STR[s].units.forEach(function(u){var p=gpct(u,G[gi]);if(p===null)return;w++;t+=p});return w?Math.round(t/w):0}
+ function avgR(s){var t=0,L=STR[s].ramps;L.forEach(function(u){t+=M.prog(u)});return L.length?Math.round(t/L.length):0}
+ var LINK={H1:function(s){return avgG(s,0)},H2:function(s){return avgG(s,1)},H3:function(s){return avgG(s,1)},H5:function(s){return avgG(s,1)},H6:function(s){return avgG(s,2)},H7:function(s){return avgG(s,2)},H8:function(s){return avgG(s,2)},H9:function(s){return avgR(s)}};
+ function evPct(s,c){if(SD.done[skey(s,c[0])])return 100;var f=LINK[c[0]];return f?f(s):null}
+ function cpm(s){
+  var ev=SCHD[s],Ax={},ord=[];
+  ev.forEach(function(c){var d=eff(s,c),o=SD.dates[skey(s,c[0])]||{},dur=c[4]==0?0:Math.max(1,dnum(d[1])-dnum(d[0])+1),sn=o.s?dnum(o.s):(c[8]?dnum(c[8]):(c[6].length?null:dnum(d[0])));Ax[c[0]]={c:c,dur:dur,sn:sn,pr:c[6]};ord.push(c[0])});
+  var dd=dnum(DDATE);
+  ord.forEach(function(i){var a=Ax[i],es=a.sn!=null?a.sn:dd,ff=null;
+   a.pr.forEach(function(p){var q=Ax[p[0]],t=p[1],lag=p[2];if(t=="FS")es=Math.max(es,a.dur?q.ef+1+lag:q.ef+lag);else if(t=="SS")es=Math.max(es,q.es+lag);else if(t=="FF")ff=Math.max(ff==null?-1e9:ff,q.ef+lag)});
+   if(!a.dur){a.es=a.ef=es}else{a.es=es;a.ef=es+a.dur-1;if(ff!=null&&a.ef<ff){a.ef=ff;a.es=ff-a.dur+1}}});
+  var end=-1e9;ord.forEach(function(i){end=Math.max(end,Ax[i].ef)});
+  var succ={};ord.forEach(function(i){succ[i]=[]});ord.forEach(function(i){Ax[i].pr.forEach(function(p){succ[p[0]].push([i,p[1],p[2]])})});
+  ord.slice().reverse().forEach(function(i){var a=Ax[i],lf=end;succ[i].forEach(function(x){var b=Ax[x[0]],t=x[1],lag=x[2];if(t=="FS")lf=Math.min(lf,b.dur?b.ls-1-lag:b.lf-lag);else if(t=="SS")lf=Math.min(lf,b.ls-lag+(a.dur?a.dur-1:0));else if(t=="FF")lf=Math.min(lf,b.lf-lag)});a.lf=lf;a.ls=a.dur?lf-a.dur+1:lf;a.tf=a.ls-a.es});
+  return{A:Ax,ord:ord,end:end}}
+ function sched(){
+  var s=schS,r=cpm(s),fdn=r.A.H1?dstr(r.A.H1.es):"";
+  var h=chips(s,"c",false)+schHead("Schedule · "+esc(STR[s].fly),AGR.s,AGR.e,dstr(r.end),' Foundations start: <b>'+fdt(fdn)+'</b>.');
+  h+='<div class="sbtns"><button type="button" data-sub="ky:list" class="'+(sub=="list"?"on":"")+'">Major &amp; micro events</button><button type="button" data-sub="ky:pert" class="'+(sub=="pert"?"on":"")+'">PERT chart</button></div>';
+  if(sub=="pert"){
+   var info={},gi={};sgroups(s).forEach(function(m,i){m.c.forEach(function(c){gi[c[0]]=i})});
+   r.ord.forEach(function(k){var a=r.A[k],c=a.c,d=eff(s,c),p=evPct(s,c);info[k]={pr:a.pr,es:a.es,ef:a.ef,dur:a.dur,tf:a.tf,name:c[1],st:evState(SD.done[skey(s,k)],p,d[0],d[1]),grp:c[5],gi:gi[k]}});
+   return h+'<div class="card"><h3>PERT chart</h3><div class="mut" style="margin-bottom:8px">Activities flow left to right by dependency, on current dates. Links marked SS or FF overlap, as in the contractor\'s programme. The red path is the critical path with zero float; a delay on it delays the opening. Scroll sideways to see the full chart.</div>'+drawPert(r.ord,info,SGC,SGT[s])+'<div class="legend">'+sgroups(s).map(function(m){return '<span><i style="background:'+SGC[m.k]+'"></i>'+m.k+'. '+esc(m.t)+'</span>'}).join("")+'</div></div><div class="card"><h3>Critical path</h3><div style="font-size:13px;overflow-wrap:anywhere">'+r.ord.filter(function(k){return r.A[k].tf==0}).join(" → ")+'</div><div class="mut" style="margin-top:6px">Network runs '+fdt(DDATE)+' to '+fdt(dstr(r.end))+' ('+(r.end-dnum(DDATE))+' days) on the current dates.</div></div>'}
+  sgroups(s).forEach(function(m,mi){var sp=mspan(s,m),pcs=m.c.map(function(c){var p=evPct(s,c);return p==null?0:p}),pc=Math.round(pcs.reduce(function(a,b){return a+b},0)/m.c.length),st=m.c.every(function(c){return SD.done[skey(s,c[0])]||evPct(s,c)===100})?["Done","ok"]:evState(false,pc,sp[0],sp[1]);
+   h+='<div class="card"><details class="sch" style="border-left-color:'+SGC[m.k]+'"'+(mi<2?' open':'')+'><summary><span class="sh"><b>'+esc(m.k)+'. '+esc(m.t)+'</b><span class="mut">'+fdt(sp[0])+' to '+fdt(sp[1])+' · '+m.c.length+' micro events</span></span><span class="tag '+st[1]+'">'+st[0]+'</span></summary>'+sbar(dnum(AGR.s),dnum(AGR.e)+120,sp[0],sp[1],pc);
+   m.c.forEach(function(c){var p=evPct(s,c),d=eff(s,c),ss=evState(SD.done[skey(s,c[0])],p,d[0],d[1]),ov=SD.dates[skey(s,c[0])];
+    h+='<div class="mi"><div class="mr"><div><b class="num" style="font-size:12px">'+esc(c[0])+'</b> '+esc(c[1])+'<div class="mut">'+(ov?'Current dates '+fdt(d[0])+' to '+fdt(d[1])+' · plan '+fdt(c[2])+' to '+fdt(c[3]):'Plan (PERT): '+fdt(c[2])+' to '+fdt(c[3]))+' · '+c[4]+' days'+(c[7]==0?' · <span class="bad">critical</span>':'')+(LINK[c[0]]?' · % from pier progress':'')+'</div></div><span class="tag '+ss[1]+'">'+ss[0]+'</span></div></div>'});
+   h+='</details></div>'});
+  return h}
+ function map(){
+  var h='<div class="card"><h3>Completed vs total work</h3><div class="mut">Schematic elevation, not to scale. Each footing and pier fills from the bottom as work completes; the deck fills span by span; approaches fill along their length. Supports are shown in order along each flyover.</div>'+SLEG+'</div>';
+  ["idl","yjn"].forEach(function(s){var Us=STR[s].units,N=Us.length,x0=110,x1=890,dx=(x1-x0)/(N-1),G0=150,Dk=78,st={f:0,p:0,s:0};
+   Us.forEach(function(u){if(gpct(u,G[0])>=99.95)st.f++;if(gpct(u,G[1])>=99.95)st.p++;var g=gpct(u,G[2]);if(g!==null&&g>=99.95)st.s++});
+   var ra=M.prog(STR[s].ramps[0]),rb=M.prog(STR[s].ramps[1]),Mm='font-size:11px;fill:var(--mut)',S='font-size:12px;fill:var(--tx)';
+   var sv='<svg viewBox="0 0 1000 210" width="1000" height="210" role="img" aria-label="'+esc(STR[s].fly)+' elevation"><defs><linearGradient id="g'+s+'1" x1="0" x2="1"><stop offset="'+ra+'%" style="stop-color:'+col(ra)+'"/><stop offset="'+ra+'%" style="stop-color:var(--line)"/></linearGradient><linearGradient id="g'+s+'2" x1="1" x2="0"><stop offset="'+rb+'%" style="stop-color:'+col(rb)+'"/><stop offset="'+rb+'%" style="stop-color:var(--line)"/></linearGradient></defs>';
+   sv+='<polygon points="20,'+G0+' '+x0+','+(Dk+7)+' '+x0+','+G0+'" style="fill:url(#g'+s+'1);stroke:var(--mut);stroke-width:1"/><polygon points="980,'+G0+' '+x1+','+(Dk+7)+' '+x1+','+G0+'" style="fill:url(#g'+s+'2);stroke:var(--mut);stroke-width:1"/><rect x="'+x0+'" y="'+Dk+'" width="'+(x1-x0)+'" height="7" style="fill:var(--line)"/>';
+   Us.forEach(function(u,i){var x=x0+dx*i,fp=gpct(u,G[0]),sp=gpct(u,G[1]),sg=gpct(u,G[2]);
+    sv+='<rect x="'+(x-3).toFixed(1)+'" y="85" width="6" height="65" style="fill:var(--line)"/>';if(sp>0)sv+='<rect x="'+(x-3).toFixed(1)+'" y="'+(150-65*sp/100).toFixed(1)+'" width="6" height="'+(65*sp/100).toFixed(1)+'" style="fill:'+col(sp)+'"/>';
+    sv+='<rect x="'+(x-10).toFixed(1)+'" y="150" width="20" height="13" style="fill:var(--line)"/>';if(fp>0)sv+='<rect x="'+(x-10).toFixed(1)+'" y="'+(163-13*fp/100).toFixed(1)+'" width="20" height="'+(13*fp/100).toFixed(1)+'" style="fill:'+col(fp)+'"/>';
+    if(sg&&i<N-1)sv+='<rect x="'+x.toFixed(1)+'" y="'+Dk+'" width="'+(dx*sg/100).toFixed(1)+'" height="7" style="fill:var(--ok)"/>';
+    sv+='<text x="'+x.toFixed(1)+'" y="68" text-anchor="middle" style="'+Mm+'">'+esc(lab(u))+'</text><text x="'+x.toFixed(1)+'" y="182" text-anchor="middle" style="'+Mm+'">'+M.prog(u)+'%</text>'});
+   sv+='<line x1="0" y1="'+G0+'" x2="1000" y2="'+G0+'" style="stroke:var(--mut);stroke-width:1.5"/><text x="20" y="204" style="'+S+'">Approach A1 '+ra+'%</text><text x="980" y="204" text-anchor="end" style="'+S+'">Approach A2 '+rb+'%</text></svg>';
+   h+='<div class="card"><h3>'+esc(STR[s].fly)+' · '+esc(STR[s].len)+', '+esc(STR[s].dir)+'</h3><div class="kpis"><div class="kpi"><b class="num">'+st.f+'/'+N+'</b><span>Foundations done</span></div><div class="kpi"><b class="num">'+st.p+'/'+N+'</b><span>Piers &amp; caps done</span></div><div class="kpi"><b class="num">'+st.s+'/'+(N-1)+'</b><span>Spans done</span></div></div><div class="scroll" style="margin-top:8px">'+sv+'</div></div>'});
+  return h+stripCard(U,"Electrical utility duct, by length",0)}
+ return{id:"kukatpally",n:"Kukatpally Y Jn / IDL",full:"Kukatpally 'Y' Junction and IDL Lake Junction flyovers",sub:"Two flyovers with enabling works",intro:"3-lane flyovers on the LHS and RHS of NH-65. Enabling works (utility shifting, drains, service roads and traffic diversion) come first; flyover foundations start once traffic is moved onto the service roads. H-CITI.",
+  pc:function(){return r1((overall("idl")+overall("yjn"))/2)},tabs:[["dash","Dashboard",dash],["en","Enabling works",enab],["prog","Pier progress",progress],["util","Utilities",util],["sch","Schedule",sched],["map","Schematic view",map],["doc","Documents",function(){return docsView(R.docs)}]],
+  sel:function(k,v){if(k=="d")dsel=v;else if(k=="s")ssel=v;else if(k=="c")schS=v;else if(k=="u"){selU=STR[v].units[0]}else if(k=="p")selU=v},setSub:function(v){sub=v}};
+})();
+
+/* ======================= shell ======================= */
+var W=[AM,KY,FS],BY={allwyn:AM,kukatpally:KY,foxsagar:FS};
 document.getElementById("upd").textContent=fd(D.updated);
-document.getElementById("sum").innerHTML=P.map(function(p){return '<a href="#'+p.id+'"><small>'+e(p.sub)+'</small><b class="num">'+p.pc+'%</b><span>'+e(p.n)+'</span>'+bar(p.pc)+'</a>'}).join("");
-function am(){var a=D.am;return '<h2>'+P[0].full+'</h2><p class="sub">Multi-level grade separators at Miyapur and Allwyn X Roads: a 6-lane two-way flyover with 46 piers and two ramps, plus 3-lane underpasses at both junctions.</p>'+
- '<div class="cols"><div class="card"><div class="hero">'+ring(a.over)+'<div class="facts"><div><b class="num">'+a.tracked+' / '+a.total+'</b><span>Piers under work</span></div><div><b class="num">'+a.stage[0].cm+'</b><span>Foundations complete</span></div><div><b class="num">2</b><span>Ramps (A1, A2)</span></div><div><b class="num">2</b><span>Underpasses (not yet in the %)</span></div></div></div></div>'+
- '<div class="card"><h3>By stage, against all 46 piers</h3>'+stages(a.stage,a.total)+'</div></div>'+
- '<div class="card"><h3>Piers in progress</h3>'+tiles(a.piers)+'</div>'+
- '<div class="card"><h3>Utility shifting</h3>'+a.util.map(function(u){return '<div class="ur"><div class="row"><span>'+e(u.n)+'</span><b class="num">'+u.pc+'%</b></div>'+bar(u.pc)+'</div>'}).join("")+'<div class="note">Percent of excavation, concreting, racks, cables and commissioning (duct) or procurement, trenching, laying, testing and tie-in (water lines) completed along the length.</div></div>'}
-function fs(){var a=D.fs;return '<h2>'+P[2].full+'</h2><p class="sub">340.3 m bridge (195 m viaduct and 145.3 m approaches) in 7 spans, including a 46 m span over the nala. Pile foundations, portal piers P3 and P4, steel composite superstructure.</p>'+
- '<div class="cols"><div class="card"><div class="hero">'+ring(a.over)+'<div class="facts"><div><b class="num">6</b><span>Piers (2 portal)</span></div><div><b class="num">'+a.stage[0].cm+'</b><span>Pier foundations complete</span></div><div><b class="num">2</b><span>Abutments</span></div><div><b class="num">2</b><span>Approaches</span></div></div></div></div>'+
- '<div class="card"><h3>By stage, against all 6 piers</h3>'+stages(a.stage,6)+'</div></div>'+
- '<div class="card"><h3>Piers and abutments</h3>'+tiles(a.piers)+'</div>'}
-function st(a){var t=a.pc>=100?'<span class="tag ok">Done</span>':a.pc>0||a.st=="In progress"?'<span class="tag w">'+(a.pc>0?a.pc+'%':'In progress')+'</span>':'<span class="tag">'+(a.pf?'By '+fd(a.pf):'Planned')+'</span>';return t}
-function ky(){return '<h2>'+P[1].full+'</h2><p class="sub">Enabling works (utility shifting, drains, service roads and traffic diversion) come first; flyover foundations start once traffic is moved onto the service roads.</p>'+
- D.ky.map(function(s){return '<div class="card struct"><h3><span>'+e(s.n)+'</span><span class="num">'+s.pc+'%</span></h3>'+bar(s.pc)+'<div style="margin-top:8px">'+s.groups.map(function(g){return '<details class="grp"><summary><span><span class="t">'+e(g.n)+'</span>'+(g.tgt?'<span class="m"> · target '+fd(g.tgt)+'</span>':'')+'</span><b class="num">'+g.pc+'%</b>'+bar(g.pc)+'</summary><ul class="al">'+g.acts.map(function(a){return '<li><span class="n num">'+e(a.no)+'</span><span class="'+(a.k=="m"?"ms":"")+'">'+e(a.n)+'</span>'+st(a)+'</li>'}).join("")+'</ul></details>'}).join("")+'</div></div>'}).join("")+'<p class="note">Tap a work package to see its activities and milestones.</p>'}
-var V={allwyn:am,kukatpally:ky,foxsagar:fs};
-function show(){var h=(location.hash||"#allwyn").slice(1);if(!V[h])h="allwyn";
- document.getElementById("tabs").innerHTML=P.map(function(p){return '<a href="#'+p.id+'" class="'+(p.id==h?"on":"")+'">'+e(p.n)+'</a>'}).join("");
- document.getElementById("main").innerHTML='<section>'+V[h]()+'</section>'}
-window.addEventListener("hashchange",function(){show();var t=document.querySelector("nav.tabs");if(t&&window.scrollY<t.offsetTop)return;window.scrollTo(0,t.offsetTop)});
+function route(){var h=(location.hash||"").slice(1).split("/"),w=BY[h[0]]||AM,t=w.tabs.filter(function(x){return x[0]==h[1]})[0]||w.tabs[0];return{w:w,t:t}}
+function show(keep){
+ var r=route();
+ document.getElementById("sum").innerHTML=W.map(function(p){var pc=p.pc();return '<a href="#'+p.id+'" class="'+(p===r.w?"on":"")+'"><small>'+esc(p.sub)+'</small><b class="num">'+pc+'%</b><span>'+esc(p.n)+'</span>'+bar(pc)+'</a>'}).join("");
+ document.getElementById("tabs").innerHTML=W.map(function(p){return '<a href="#'+p.id+'" class="'+(p===r.w?"on":"")+'">'+esc(p.n)+'</a>'}).join("");
+ document.getElementById("subtabs").innerHTML=r.w.tabs.map(function(t){return '<a href="#'+r.w.id+'/'+t[0]+'" class="'+(t===r.t?"on":"")+'">'+t[1]+'</a>'}).join("");
+ var y=window.scrollY;
+ document.getElementById("main").innerHTML='<section><h2>'+esc(r.w.full)+'</h2><p class="sub">'+esc(r.w.intro)+'</p>'+r.t[2]()+'</section>';
+ if(keep)window.scrollTo(0,y)}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;
+ if(b.dataset.sel){var p=b.dataset.sel.split(":"),k=p[0],v=p[1];if(k=="am")AM.sel(v);else if(k=="fs")FS.sel(v);else if(k.slice(0,2)=="ky")KY.sel(k.slice(2),v);show(true)}
+ else if(b.dataset.sub){var q=b.dataset.sub.split(":");(q[0]=="am"?AM:KY).setSub(q[1]);show(true)}});
+window.addEventListener("hashchange",function(){show();var t=document.querySelector("nav.tabs");if(window.scrollY>t.offsetTop)window.scrollTo(0,t.offsetTop)});
 show();
+})();
 </script>
 </body>
 </html>
