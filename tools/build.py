@@ -210,6 +210,21 @@ OUT=tpl.replace('/*DATA*/null',json.dumps(DATA,ensure_ascii=False).replace("</",
 # privacy self-check: no banned words, no remark / name / free-text value from the dumps may reach the page
 bad=[m.group(0) for m in BANNED.finditer(OUT)]
 FREE=("r","rem","by","ub","desc","issue","work","remark","agency","with","loc","piers","dep")
+# public text (e.g. activity names, statuses) is masked out first, so a remark that merely
+# coincides with part of a public name is not mistaken for a leaked remark
+PUB=set()
+for f in os.listdir(D):
+    if not f.endswith('.json'):continue
+    for r in L(f):
+        v=r.get('data',r) if isinstance(r,dict) else {}
+        if isinstance(v,dict):
+            for k,s in v.items():
+                if k not in FREE and isinstance(s,str) and len(s.strip())>=8:
+                    PUB.add(s.strip());PUB.add(clean(s))
+# remarks can only leak through the embedded data (the template's fixed text is not from the dumps)
+MASK=json.dumps(DATA,ensure_ascii=False)
+for p in sorted(PUB,key=len,reverse=True):
+    MASK=MASK.replace(json.dumps(p,ensure_ascii=False)[1:-1],'')
 for f in os.listdir(D):
     if not f.endswith('.json'):continue
     for r in L(f):
@@ -217,7 +232,7 @@ for f in os.listdir(D):
         for k in FREE:
             t=v.get(k) if isinstance(v,dict) else None
             t=t.strip() if isinstance(t,str) else ''
-            if (len(t)>=12 or (len(t)>=8 and ' ' in t)) and t in OUT:bad.append(f+":"+k)
+            if (len(t)>=12 or (len(t)>=8 and ' ' in t)) and t in MASK:bad.append(f+":"+k)
 if bad:
     print("PRIVACY CHECK FAILED, index.html not written:",sorted(set(bad))[:20]);sys.exit(2)
 open(os.path.join(root,'index.html'),'w').write(OUT)
